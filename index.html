@@ -1,0 +1,2248 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="artifact-type" content="tool">
+    <meta name="design-style" content="aurora">
+    <title>منصة كودجي — واجب الدرس الثاني: تصميم المعلومات وتجربة المستخدم للمواقع الإلكترونية</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500;600;700&display=swap">
+    <style>
+        :root {
+            color-scheme: dark;
+
+            /* Kodgy Signature Dark Theme Tokens */
+            --background: #14100d;
+            --bg-color: #14100d;
+            --surface-container-low: #1a1511;
+            --surface-container: #201a15;
+            --card-bg: #201a15;
+            --surface-container-high: #2b231c;
+
+            /* Text Tokens */
+            --on-surface: #fff8f0;
+            --text-color: #fff8f0;
+            --on-surface-variant: #bfb2a3;
+            --text-muted: #bfb2a3;
+            --text-dim: #8f8272;
+
+            /* Borders & Outlines */
+            --outline: #5a4a3b;
+            --outline-variant: #3a2f25;
+            --border-color: #3d3227;
+
+            /* Brand & Semantic Accents */
+            --primary: #e8590c;
+            --accent-color: #e8590c;
+            --accent-glow: #ffa94d;
+            --on-primary: #fffaf5;
+            --primary-container: #3d2412;
+            --on-primary-container: #ffe8d1;
+            --secondary: #d9822b;
+            --tertiary: #51cf66;
+            --positive: #51cf66;
+            --success-color: #51cf66;
+            --warning: #ffd43b;
+            --warning-color: #ffd43b;
+            --gold-accent: #ffd700;
+            --error: #ff6b6b;
+            --danger-color: #ff6b6b;
+            --on-error: #1a0606;
+            --whatsapp-green: #25d366;
+            --whatsapp-green-dark: #128c7e;
+
+            /* Translucent Surface Tints */
+            --accent-tint-xs: rgba(232, 89, 12, 0.07);
+            --accent-tint-sm: rgba(232, 89, 12, 0.16);
+            --accent-tint-md: rgba(232, 89, 12, 0.26);
+            --accent-shadow: rgba(232, 89, 12, 0.34);
+            --success-tint-xs: rgba(81, 207, 102, 0.08);
+            --success-tint-sm: rgba(81, 207, 102, 0.16);
+            --warning-tint-xs: rgba(255, 212, 59, 0.05);
+            --warning-tint-sm: rgba(255, 212, 59, 0.14);
+            --warning-border: rgba(255, 212, 59, 0.28);
+            --warning-shadow: rgba(255, 212, 59, 0.26);
+            --danger-tint-sm: rgba(255, 107, 107, 0.14);
+            --danger-border: rgba(255, 107, 107, 0.35);
+            --scrim-dark: rgba(0, 0, 0, 0.45);
+            --panel-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+            --header-gradient: linear-gradient(135deg, #201a15 0%, #33241a 55%, #201a15 100%);
+            --cert-gradient: linear-gradient(145deg, #201a15 0%, #33241a 60%, #261c14 100%);
+            --whatsapp-gradient: linear-gradient(135deg, #25d366 0%, #128c7e 100%);
+
+            /* Focus */
+            --focus: #ffa94d;
+
+            /* Fonts */
+            --font-headline: 'Cairo', sans-serif;
+            --font-body: 'Cairo', sans-serif;
+            --font-label: 'IBM Plex Mono', 'Cairo', monospace;
+
+            /* Type Scale */
+            --display-size: clamp(1.5rem, 1.2rem + 1.1vw, 2.05rem);
+            --headline-size: clamp(1.2rem, 1.05rem + 0.5vw, 1.45rem);
+            --subhead-size: clamp(1.02rem, 0.96rem + 0.25vw, 1.15rem);
+            --body-size: clamp(0.9375rem, 0.9rem + 0.15vw, 1rem);
+            --label-size: 0.78rem;
+
+            /* Spacing Scale */
+            --space-xs: 0.25rem;
+            --space-sm: 0.5rem;
+            --space-md: 1rem;
+            --space-lg: 1.5rem;
+            --space-xl: 2.25rem;
+            --space-2xl: 3.5rem;
+
+            /* Radii */
+            --rounded-sm: 0.5rem;
+            --rounded: 0.75rem;
+            --rounded-lg: 1rem;
+            --rounded-full: 9999px;
+
+            /* Motion */
+            --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+            --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+            --dur-micro: 120ms;
+            --dur-short: 220ms;
+            --dur-long: 420ms;
+        }
+
+        /* Base Reset */
+        *, *::before, *::after { box-sizing: border-box; }
+        html, body { overflow-x: clip; margin: 0; padding: 0; }
+        header { position: static !important; }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            font-family: var(--font-body);
+            font-size: var(--body-size);
+            line-height: 1.75;
+            min-height: 100vh;
+            padding-bottom: var(--space-2xl);
+        }
+
+        button, input, select, textarea {
+            font-family: inherit;
+        }
+
+        :focus-visible {
+            outline: 2px solid var(--focus);
+            outline-offset: 2px;
+        }
+
+        .page-grid * { min-width: 0; }
+
+        /* Top Progress Bar */
+        .top-progress-bar {
+            position: fixed;
+            top: 0;
+            right: 0;
+            left: 0;
+            height: 5px;
+            background: var(--surface-container);
+            z-index: 900;
+        }
+        .progress-fill {
+            height: 100%;
+            width: 0%;
+            background: linear-gradient(90deg, var(--accent-color), var(--accent-glow), var(--success-color));
+            transition: width var(--dur-long) var(--ease-out);
+        }
+
+        /* Floating Timer */
+        .timer-box {
+            position: fixed;
+            top: var(--space-md);
+            left: var(--space-md);
+            background: var(--surface-container-high);
+            border: 1px solid var(--accent-color);
+            color: var(--on-surface);
+            padding: var(--space-sm) var(--space-md);
+            border-radius: var(--rounded-full);
+            font-family: var(--font-label);
+            font-weight: 700;
+            font-size: 0.9rem;
+            box-shadow: var(--panel-shadow);
+            z-index: 850;
+            display: none;
+            align-items: center;
+            gap: var(--space-xs);
+        }
+        .timer-box.is-visible {
+            display: inline-flex;
+        }
+        .timer-box.is-urgent {
+            border-color: var(--danger-color);
+            color: var(--danger-color);
+        }
+
+        /* Scroll To Top */
+        .scroll-top {
+            position: fixed;
+            bottom: var(--space-lg);
+            left: var(--space-lg);
+            width: 46px;
+            height: 46px;
+            border-radius: var(--rounded-full);
+            background: var(--accent-color);
+            color: var(--on-primary);
+            border: 1px solid var(--accent-glow);
+            font-size: 1.2rem;
+            font-weight: 700;
+            cursor: pointer;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 6px 20px var(--accent-shadow);
+            z-index: 840;
+            transition: transform var(--dur-short) var(--ease-out), background-color var(--dur-micro) var(--ease-out);
+        }
+        .scroll-top:hover {
+            transform: translateY(-2px);
+            background-color: var(--primary-container);
+        }
+
+        /* Toast Notification */
+        .toast-banner {
+            position: fixed;
+            top: var(--space-lg);
+            right: 50%;
+            transform: translateX(50%) translateY(-16px);
+            background: var(--surface-container-high);
+            color: var(--on-surface);
+            border: 1px solid var(--success-color);
+            padding: var(--space-sm) var(--space-lg);
+            border-radius: var(--rounded);
+            font-weight: 700;
+            font-size: 0.92rem;
+            z-index: 950;
+            opacity: 0;
+            pointer-events: none;
+            box-shadow: var(--panel-shadow);
+            transition: opacity var(--dur-short) var(--ease-out), transform var(--dur-short) var(--ease-out);
+            max-width: min(90vw, 520px);
+            text-align: center;
+        }
+        .toast-banner.show {
+            opacity: 1;
+            transform: translateX(50%) translateY(0);
+            pointer-events: auto;
+        }
+        .toast-banner.is-error {
+            border-color: var(--danger-color);
+            color: var(--danger-color);
+        }
+        .toast-banner.is-warning {
+            border-color: var(--warning-color);
+            color: var(--warning-color);
+        }
+
+        /* Header */
+        header {
+            background: var(--header-gradient);
+            border-bottom: 1px solid var(--border-color);
+            padding: var(--space-xl) var(--space-lg);
+            margin-bottom: var(--space-lg);
+        }
+        .header-content {
+            max-width: 1120px;
+            margin: 0 auto;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: var(--space-md);
+            text-align: center;
+        }
+        .logo-section {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: var(--space-lg);
+            flex-wrap: wrap;
+        }
+        .emblem-badge {
+            width: 130px;
+            height: 130px;
+            border-radius: var(--rounded-lg);
+            background: var(--accent-tint-sm);
+            border: 1px solid var(--accent-color);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--accent-glow);
+            flex-shrink: 0;
+            box-shadow: 0 6px 20px var(--accent-shadow);
+        }
+        .brand-text h1 {
+            margin: 0 0 var(--space-xs) 0;
+            font-size: var(--display-size);
+            font-weight: 800;
+            color: var(--on-surface);
+            line-height: 1.25;
+        }
+        .brand-text p {
+            margin: 0;
+            color: var(--accent-glow);
+            font-size: var(--subhead-size);
+            font-weight: 600;
+        }
+        .header-badges {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: var(--space-sm);
+        }
+        .badge-ib {
+            background: var(--accent-tint-sm);
+            border: 1px solid var(--border-color);
+            color: var(--on-surface);
+            padding: var(--space-xs) var(--space-md);
+            border-radius: var(--rounded-full);
+            font-size: 0.85rem;
+            font-weight: 700;
+        }
+
+        /* Container */
+        .container {
+            max-width: 1060px;
+            margin: 0 auto;
+            padding: 0 var(--space-md);
+        }
+
+        /* Main Tab Navigation */
+        .tab-nav {
+            display: flex;
+            gap: var(--space-sm);
+            flex-wrap: wrap;
+            background: var(--surface-container);
+            border: 1px solid var(--border-color);
+            border-radius: var(--rounded-lg);
+            padding: var(--space-sm);
+            margin-bottom: var(--space-lg);
+        }
+        .tab-nav-btn {
+            flex: 1;
+            min-width: 140px;
+            min-height: 46px;
+            padding: var(--space-sm) var(--space-md);
+            background: transparent;
+            border: 1px solid transparent;
+            border-radius: var(--rounded);
+            color: var(--text-muted);
+            font-size: 0.98rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out);
+        }
+        .tab-nav-btn:hover {
+            background: var(--surface-container-high);
+            color: var(--on-surface);
+        }
+        .tab-nav-btn.active {
+            background: var(--accent-color);
+            color: var(--on-primary);
+            box-shadow: 0 4px 16px var(--accent-shadow);
+        }
+
+        .tab-content { display: none; }
+        .tab-content.active { display: block; }
+
+        /* Card & Info Blocks */
+        .card {
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: var(--rounded-lg);
+            padding: var(--space-lg);
+            margin-bottom: var(--space-lg);
+            box-shadow: var(--panel-shadow);
+        }
+        .card h2 {
+            margin: 0 0 var(--space-md) 0;
+            font-size: var(--headline-size);
+            font-weight: 800;
+            color: var(--on-surface);
+        }
+
+        .info-block {
+            background: var(--accent-tint-xs);
+            border-right: 4px solid var(--accent-color);
+            border-radius: var(--rounded-sm);
+            padding: var(--space-md) var(--space-lg);
+            margin-bottom: var(--space-md);
+        }
+        .info-block.warning {
+            background: var(--warning-tint-xs);
+            border-right-color: var(--warning-color);
+        }
+        .info-block.success {
+            background: var(--success-tint-xs);
+            border-right-color: var(--success-color);
+        }
+        .info-block.danger {
+            background: var(--danger-tint-sm);
+            border-right-color: var(--danger-color);
+        }
+
+        .instructions-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+            gap: var(--space-md);
+            margin: var(--space-md) 0;
+        }
+        .inst-tile {
+            background: var(--bg-color);
+            border: 1px solid var(--border-color);
+            border-radius: var(--rounded);
+            padding: var(--space-md);
+        }
+        .inst-tile h3 {
+            margin: 0 0 var(--space-sm) 0;
+            color: var(--accent-glow);
+            font-size: 1.02rem;
+        }
+        .inst-tile ul {
+            margin: 0;
+            padding-right: var(--space-lg);
+            color: var(--text-muted);
+            font-size: 0.92rem;
+        }
+        .inst-tile li { margin-bottom: var(--space-xs); }
+
+        /* Form Inputs & Labels */
+        .field-group {
+            margin: var(--space-md) 0;
+        }
+        .field-label {
+            display: block;
+            margin-bottom: var(--space-sm);
+            font-weight: 700;
+            color: var(--on-surface);
+        }
+        .text-input {
+            width: 100%;
+            min-height: 46px;
+            padding: var(--space-sm) var(--space-md);
+            background: var(--bg-color);
+            border: 1px solid var(--border-color);
+            border-radius: var(--rounded-sm);
+            color: var(--on-surface);
+            font-size: 1rem;
+            transition: box-shadow var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+        }
+        .text-input:focus {
+            outline: none;
+            border-color: var(--accent-color);
+            box-shadow: 0 0 0 3px var(--accent-tint-md);
+        }
+
+        .inline-msg {
+            margin-top: var(--space-sm);
+            padding: var(--space-sm) var(--space-md);
+            border-radius: var(--rounded-sm);
+            font-size: 0.9rem;
+            font-weight: 700;
+            display: none;
+        }
+        .inline-msg.show { display: block; }
+        .inline-msg.error {
+            background: var(--danger-tint-sm);
+            border: 1px solid var(--danger-border);
+            color: var(--danger-color);
+        }
+        .inline-msg.success {
+            background: var(--success-tint-sm);
+            border: 1px solid var(--success-color);
+            color: var(--success-color);
+        }
+
+        /* Buttons */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: var(--space-sm);
+            min-height: 44px;
+            padding: var(--space-sm) var(--space-lg);
+            background: var(--accent-color);
+            color: var(--on-primary);
+            border: 1px solid transparent;
+            border-radius: var(--rounded);
+            font-size: 0.98rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: transform var(--dur-micro) var(--ease-out), background-color var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out);
+        }
+        .btn:hover:not(:disabled) {
+            transform: translateY(-1px);
+            box-shadow: 0 6px 18px var(--accent-shadow);
+        }
+        .btn:disabled {
+            opacity: 0.45;
+            cursor: not-allowed;
+        }
+        .btn-full {
+            width: 100%;
+            padding: var(--space-md);
+            font-size: 1.03rem;
+        }
+        .btn-secondary {
+            background: var(--surface-container-high);
+            border-color: var(--border-color);
+            color: var(--on-surface);
+        }
+        .btn-secondary:hover:not(:disabled) {
+            background: var(--outline);
+            box-shadow: none;
+        }
+        .btn-success {
+            background: var(--success-color);
+            color: var(--on-error);
+        }
+        .btn-success:hover:not(:disabled) {
+            box-shadow: 0 6px 18px var(--success-tint-sm);
+        }
+        .btn-warning {
+            background: var(--warning-color);
+            color: var(--on-error);
+        }
+        .btn-warning:hover:not(:disabled) {
+            box-shadow: 0 6px 18px var(--warning-shadow);
+        }
+        .btn-sm {
+            min-height: 38px;
+            padding: var(--space-xs) var(--space-md);
+            font-size: 0.85rem;
+        }
+        .btn-copy {
+            width: 100%;
+            min-height: 54px;
+            padding: var(--space-md) var(--space-lg);
+            background: var(--whatsapp-gradient);
+            color: var(--on-primary);
+            font-size: 1.05rem;
+            border-radius: var(--rounded);
+        }
+        .btn-copy:hover:not(:disabled) {
+            box-shadow: 0 8px 24px var(--success-tint-sm);
+        }
+
+        /* Badges */
+        .badge {
+            display: inline-flex;
+            align-items: center;
+            gap: var(--space-xs);
+            padding: var(--space-xs) var(--space-md);
+            border-radius: var(--rounded-full);
+            font-size: 0.85rem;
+            font-weight: 700;
+        }
+        .badge-accent {
+            background: var(--accent-tint-sm);
+            color: var(--accent-glow);
+            border: 1px solid var(--accent-color);
+        }
+        .badge-success {
+            background: var(--success-tint-sm);
+            color: var(--success-color);
+            border: 1px solid var(--success-color);
+        }
+
+        /* MCQ Area */
+        .mcq-header-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: var(--space-sm);
+            margin-bottom: var(--space-md);
+        }
+        .mcq-header-badges {
+            display: flex;
+            flex-wrap: wrap;
+            gap: var(--space-sm);
+        }
+        .mcq-dots-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            margin-bottom: var(--space-md);
+            padding: var(--space-sm);
+            background: var(--bg-color);
+            border: 1px solid var(--border-color);
+            border-radius: var(--rounded);
+        }
+        .q-dot {
+            width: 34px;
+            height: 34px;
+            border-radius: var(--rounded-sm);
+            border: 1px solid var(--border-color);
+            background: var(--surface-container);
+            color: var(--text-muted);
+            font-family: var(--font-label);
+            font-size: 0.8rem;
+            font-weight: 700;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out);
+        }
+        .q-dot.is-current {
+            box-shadow: 0 0 0 2px var(--accent-glow);
+            color: var(--on-surface);
+            background: var(--primary-container);
+        }
+        .q-dot.is-answered {
+            background: var(--accent-color);
+            color: var(--on-primary);
+            border-color: var(--accent-color);
+        }
+        .q-dot.is-checked-ok {
+            background: var(--success-color);
+            color: var(--on-error);
+            border-color: var(--success-color);
+        }
+        .q-dot.is-checked-bad {
+            background: var(--danger-color);
+            color: var(--on-error);
+            border-color: var(--danger-color);
+        }
+
+        .question-text {
+            font-size: 1.12rem;
+            font-weight: 700;
+            color: var(--on-surface);
+            margin-bottom: var(--space-md);
+            line-height: 1.85;
+            padding: var(--space-md);
+            background: var(--bg-color);
+            border-right: 4px solid var(--accent-color);
+            border-radius: var(--rounded-sm);
+        }
+        .options-list {
+            list-style: none;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            flex-direction: column;
+            gap: var(--space-sm);
+        }
+        .option-item {
+            display: flex;
+            align-items: center;
+            gap: var(--space-sm);
+            background: var(--bg-color);
+            border: 1px solid var(--border-color);
+            border-radius: var(--rounded);
+            padding: var(--space-sm) var(--space-md);
+            min-height: 50px;
+            cursor: pointer;
+            transition: background-color var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out);
+        }
+        .option-item:hover {
+            background: var(--surface-container-high);
+            box-shadow: 0 0 0 1px var(--accent-color);
+        }
+        .option-item.is-selected {
+            background: var(--accent-tint-sm);
+            box-shadow: 0 0 0 1px var(--accent-color);
+        }
+        .option-item.correct {
+            background: var(--success-tint-sm);
+            box-shadow: 0 0 0 2px var(--success-color);
+        }
+        .option-item.wrong {
+            background: var(--danger-tint-sm);
+            box-shadow: 0 0 0 2px var(--danger-color);
+        }
+        .option-item input[type="radio"] {
+            width: 18px;
+            height: 18px;
+            accent-color: var(--accent-color);
+            flex-shrink: 0;
+            cursor: pointer;
+        }
+        .option-item label {
+            cursor: pointer;
+            width: 100%;
+            display: block;
+            line-height: 1.65;
+        }
+
+        .feedback-msg {
+            margin-top: var(--space-md);
+            padding: var(--space-md);
+            border-radius: var(--rounded);
+            font-weight: 600;
+            line-height: 1.8;
+        }
+        .feedback-msg.correct {
+            background: var(--success-tint-sm);
+            border-right: 4px solid var(--success-color);
+            color: var(--on-surface);
+        }
+        .feedback-msg.wrong {
+            background: var(--danger-tint-sm);
+            border-right: 4px solid var(--danger-color);
+            color: var(--on-surface);
+        }
+        .feedback-exp {
+            margin-top: var(--space-xs);
+            color: var(--text-muted);
+            font-weight: 500;
+            font-size: 0.94rem;
+        }
+
+        .nav-controls {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: var(--space-sm);
+            flex-wrap: wrap;
+            margin-top: var(--space-lg);
+        }
+
+        /* Essay Section */
+        .essay-questions-list {
+            background: var(--accent-tint-xs);
+            border: 1px solid var(--border-color);
+            border-radius: var(--rounded);
+            padding: var(--space-lg);
+            margin-bottom: var(--space-lg);
+        }
+        .essay-questions-list h3 {
+            color: var(--accent-glow);
+            font-size: 1.08rem;
+            margin: 0 0 var(--space-md) 0;
+            display: flex;
+            align-items: center;
+            gap: var(--space-sm);
+        }
+        .essay-question-item {
+            padding: var(--space-sm) var(--space-md);
+            background: var(--bg-color);
+            border-right: 3px solid var(--accent-color);
+            border-radius: var(--rounded-sm);
+            margin-bottom: var(--space-sm);
+            line-height: 1.8;
+            font-size: 0.96rem;
+        }
+        .essay-question-item:last-child { margin-bottom: 0; }
+        .essay-question-item .num {
+            color: var(--accent-glow);
+            font-weight: 700;
+            margin-left: var(--space-sm);
+        }
+
+        .mode-selector-box {
+            display: flex;
+            gap: var(--space-md);
+            margin: var(--space-md) 0 var(--space-lg) 0;
+            flex-wrap: wrap;
+        }
+        .mode-btn-big {
+            flex: 1;
+            min-width: 220px;
+            padding: var(--space-lg);
+            border: 2px solid var(--border-color);
+            background: var(--bg-color);
+            color: var(--text-color);
+            border-radius: var(--rounded-lg);
+            cursor: pointer;
+            font-weight: 700;
+            font-size: 1.05rem;
+            transition: transform var(--dur-short) var(--ease-out), background-color var(--dur-short) var(--ease-out), box-shadow var(--dur-short) var(--ease-out);
+            text-align: center;
+        }
+        .mode-btn-big:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 0 0 1px var(--accent-color);
+        }
+        .mode-btn-big.active[data-mode="electronic"] {
+            border-color: var(--accent-color);
+            background: var(--accent-tint-sm);
+            color: var(--accent-glow);
+            box-shadow: 0 8px 24px var(--accent-shadow);
+        }
+        .mode-btn-big .icon-big { font-size: 2.3rem; display: block; margin-bottom: var(--space-sm); }
+        .mode-btn-big .desc { font-size: 0.84rem; opacity: 0.85; margin-top: var(--space-xs); font-weight: 400; }
+
+        .mode-content { display: none; }
+        .mode-content.active { display: block; }
+
+        .essay-each-item {
+            background: var(--bg-color);
+            border: 1px solid var(--border-color);
+            border-radius: var(--rounded);
+            padding: var(--space-md);
+            margin-bottom: var(--space-md);
+            transition: box-shadow var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+        }
+        .essay-each-item:focus-within {
+            border-color: var(--accent-color);
+            box-shadow: 0 0 0 2px var(--accent-tint-sm);
+        }
+        .essay-each-item.answered {
+            border-color: var(--success-color);
+        }
+        .essay-each-header {
+            display: flex;
+            align-items: flex-start;
+            gap: var(--space-sm);
+            margin-bottom: var(--space-sm);
+            flex-wrap: wrap;
+        }
+        .essay-each-num {
+            background: var(--accent-tint-md);
+            color: var(--accent-glow);
+            padding: var(--space-xs) var(--space-md);
+            border-radius: var(--rounded-full);
+            font-weight: 700;
+            font-size: 0.85rem;
+            white-space: nowrap;
+        }
+        .essay-each-item.answered .essay-each-num {
+            background: var(--success-tint-sm);
+            color: var(--success-color);
+        }
+        .essay-each-text {
+            font-weight: 700;
+            color: var(--gold-accent);
+            line-height: 1.8;
+            font-size: 1rem;
+            flex: 1;
+            min-width: 200px;
+        }
+        .essay-each-item textarea {
+            width: 100%;
+            min-height: 110px;
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: var(--rounded-sm);
+            padding: var(--space-sm) var(--space-md);
+            color: var(--text-color);
+            font-size: 0.96rem;
+            line-height: 1.8;
+            resize: vertical;
+            margin-top: var(--space-sm);
+        }
+        .essay-each-item textarea:focus {
+            outline: none;
+            border-color: var(--accent-color);
+            box-shadow: 0 0 0 3px var(--accent-tint-sm);
+        }
+        .essay-char-hint {
+            margin-top: var(--space-xs);
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: var(--space-xs);
+        }
+
+        
+
+
+
+
+
+        .spinner-sm {
+            display: inline-block;
+            width: 16px;
+            height: 16px;
+            border: 2px solid var(--accent-tint-md);
+            border-radius: 50%;
+            border-top-color: var(--accent-color);
+            animation: spin 1s linear infinite;
+            margin-left: var(--space-sm);
+            vertical-align: middle;
+        }
+        @keyframes spin { to { transform: rotate(360deg); } }
+
+        /* Result & Report */
+        .score-kpis {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(min(200px, 100%), 1fr));
+            gap: var(--space-md);
+            margin: var(--space-md) 0 var(--space-lg) 0;
+        }
+        .kpi-card {
+            background: var(--bg-color);
+            border: 1px solid var(--border-color);
+            border-radius: var(--rounded);
+            padding: var(--space-md);
+            text-align: center;
+        }
+        .kpi-label {
+            color: var(--text-muted);
+            font-size: 0.85rem;
+            font-weight: 600;
+        }
+        .kpi-val {
+            font-family: var(--font-label);
+            font-size: 1.75rem;
+            font-weight: 800;
+            color: var(--accent-glow);
+            margin-top: var(--space-xs);
+        }
+        .kpi-card.is-success .kpi-val { color: var(--success-color); }
+        .kpi-card.is-warning .kpi-val { color: var(--warning-color); }
+
+        .report-details {
+            margin-top: var(--space-lg);
+        }
+        .report-details h3, .report-details h4 {
+            margin: var(--space-md) 0;
+        }
+        .q-item {
+            background: var(--bg-color);
+            border: 1px solid var(--border-color);
+            border-radius: var(--rounded-sm);
+            padding: var(--space-md);
+            margin-bottom: var(--space-sm);
+            line-height: 1.75;
+        }
+        .q-num {
+            font-weight: 800;
+            color: var(--accent-glow);
+            margin-bottom: var(--space-xs);
+        }
+        .correct-ans { color: var(--success-color); font-weight: 700; }
+        .wrong-ans { color: var(--danger-color); font-weight: 700; }
+        .user-ans { color: var(--warning-color); font-weight: 600; }
+
+        .certificate-box {
+            margin-top: var(--space-xl);
+            padding: var(--space-xl) var(--space-lg);
+            border: 2px solid var(--gold-accent);
+            border-radius: var(--rounded-lg);
+            background: var(--cert-gradient);
+            text-align: center;
+            box-shadow: 0 10px 30px var(--scrim-dark);
+        }
+        .certificate-box h2 {
+            color: var(--gold-accent);
+            margin-bottom: var(--space-sm);
+        }
+        .certificate-box .student-name {
+            font-size: 1.55rem;
+            font-weight: 800;
+            color: var(--on-surface);
+            margin: var(--space-sm) 0;
+        }
+        .certificate-box .cert-score {
+            font-size: 1.25rem;
+            font-weight: 800;
+            color: var(--success-color);
+            margin-top: var(--space-md);
+        }
+        .whatsapp-hint {
+            margin-top: var(--space-sm);
+            text-align: center;
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+        .result-actions {
+            display: flex;
+            gap: var(--space-md);
+            flex-wrap: wrap;
+            justify-content: center;
+            margin-top: var(--space-lg);
+        }
+
+        @media (max-width: 640px) {
+            header { padding: var(--space-lg) var(--space-md); }
+            .emblem-badge { width: 60px; height: 60px; }
+            .card { padding: var(--space-md); }
+            .timer-box { top: var(--space-sm); left: var(--space-sm); font-size: 0.8rem; }
+            .tab-nav-btn { min-width: 44%; font-size: 0.88rem; }
+            .mode-btn-big { min-width: 100%; padding: var(--space-md); }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after {
+                animation-duration: 0.01ms !important;
+                transition-duration: 0.01ms !important;
+                scroll-behavior: auto !important;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div class="top-progress-bar"><div class="progress-fill" id="progress-fill"></div></div>
+<div class="timer-box" id="timer-box" aria-live="polite">⏱️ <span id="timer-display">90:00</span></div>
+<button type="button" class="scroll-top" id="scroll-top" onclick="scrollToTopPage()" aria-label="العودة إلى الأعلى">↑</button>
+<div class="toast-banner" id="toast-banner" role="status" aria-live="polite">✅ تم النسخ بنجاح!</div>
+
+<header>
+    <div class="header-content">
+        <div class="logo-section">
+            <div class="emblem-badge" aria-hidden="true">
+                <svg xmlns="http://www.w3.org/2000/svg" width="76" height="76" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M12 2a7 7 0 0 0-7 7c0 2.38 1.19 4.47 3 5.74V17a2 2 0 0 0 2 2h4a2 2 0 0 0 2-2v-2.26c1.81-1.27 3-3.36 3-5.74a7 7 0 0 0-7-7z"/>
+                    <path d="M9 21h6"/>
+                    <path d="M10 9h4"/>
+                </svg>
+            </div>
+            <div class="brand-text">
+                <h1>🧠 منصة كودجي — المهندس أندرو مجدي</h1>
+                <p>واجب الدرس الثاني: تصميم المعلومات وتجربة المستخدم للمواقع الإلكترونية (الوحدة الرابعة)</p>
+            </div>
+            <div class="emblem-badge" aria-hidden="true">
+                <svg xmlns="http://www.w3.org/2000/svg" width="76" height="76" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <rect x="3" y="4" width="18" height="14" rx="2"/>
+                    <path d="M7 8h10"/>
+                    <path d="M7 12h4"/>
+                    <rect x="13" y="11" width="4" height="4" rx="1"/>
+                    <path d="M8 21h8"/>
+                    <path d="M12 18v3"/>
+                </svg>
+            </div>
+        </div>
+        <div class="header-badges">
+            <span class="badge-ib">🎨 الوحدة الرابعة: تصميم الويب والوسائط</span>
+            <span class="badge-ib">🧭 الدرس الثاني: UX وتصميم المعلومات</span>
+            <span class="badge-ib">🇪🇬 منهج البكالوريا المصرية</span>
+        </div>
+    </div>
+</header>
+
+<div class="container page-grid">
+    <nav class="tab-nav" id="main-tabs" aria-label="أقسام الواجب">
+        <button type="button" class="tab-nav-btn active" data-tab="instructions" onclick="switchMainTab('instructions')">📖 تعليمات</button>
+        <button type="button" class="tab-nav-btn" data-tab="mcq" onclick="switchMainTab('mcq')">📝 الاختياري (20)</button>
+        <button type="button" class="tab-nav-btn" data-tab="essay" onclick="switchMainTab('essay')">✍️ المقالي (10)</button>
+        <button type="button" class="tab-nav-btn" data-tab="result" onclick="switchMainTab('result')">🏆 النتيجة</button>
+    </nav>
+
+    <!-- تبويب 1: التعليمات -->
+    <div class="tab-content active" id="tab-instructions">
+        <section class="card">
+            <h2>📖 تعليمات الواجب وإرشادات البكالوريا</h2>
+            <div class="info-block warning">
+                <strong>📌 خريطة الدرس والمفاهيم الأساسية المغطاة في الواجب:</strong>
+                يغطي هذا الواجب التفاعلي كافة نواتج التعلم في <strong>الدرس الثاني (الوحدة الرابعة): تصميم المعلومات وتجربة المستخدم للمواقع الإلكترونية</strong> وفق تسلسل التصميم الاحترافي:
+                <bdi dir="ltr">Persona</bdi> (من؟) ← <bdi dir="ltr">Wireframe</bdi> (أين؟) ← مبادئ <bdi dir="ltr">CRAP</bdi> (اجعله واضحاً) ← نهج <bdi dir="ltr">UCD</bdi> وقابلية الاستخدام وإمكانية الوصول (قرّر لصالح المستخدم).
+            </div>
+
+            <div class="instructions-grid">
+                <div class="inst-tile">
+                    <h3>📝 الجزء الأول: 20 سؤال اختياري</h3>
+                    <ul>
+                        <li>أدخل اسمك الثلاثي واضغط «ابدأ الاختياري» لتفعيل العداد (90 دقيقة).</li>
+                        <li>اختر الإجابة الدقيقة واضغط <strong>🔍 تحقق</strong> للتأكد الفوري وقراءة التعليل العلمي.</li>
+                        <li>يمكنك التنقل بين الأسئلة بحرية عبر الأزرار أو شريط الأرقام العلوي.</li>
+                    </ul>
+                </div>
+                <div class="inst-tile">
+                    <h3>✍️ الجزء الثاني: 10 أسئلة مقالية</h3>
+                    <ul>
+                        <li><strong>💻 حل إلكتروني:</strong> اكتب إجابتك بأسلوبك في المربع المخصص لكل سؤال مع حفظ تلقائي مستمر، ويُصحَّح تلقائياً حسب المعنى.</li>
+                    </ul>
+                </div>
+                <div class="inst-tile">
+                    <h3>🏆 الجزء الثالث: النتيجة والواتساب</h3>
+                    <ul>
+                        <li>استعرض نسبتك النهائية وتفاصيل كل سؤال مع شهادة إتمام باسمك.</li>
+                        <li>اضغط زر النسخ الموحد لإرسال تقريرك كاملاً عبر الواتساب للمهندس أندرو مجدي.</li>
+                        <li>تُحفظ إجاباتك وتقدمك تلقائياً داخل المنصة لعدم ضياع مجهودك.</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="info-block success">
+                <strong>🎯 نصيحة البكالوريا للإجابات المقالية:</strong>
+                في أسئلة المقارنة والشرح، اربط دائماً المفهوم بدوره العملي للمستخدم النهائي — مثل توضيح أن المخطط الهيكلي يحدد <em>المكان والأولوية قبل الألوان</em>، وأن مبادئ <bdi dir="ltr">CRAP</bdi> تنظم المظهر لكنها لا تغني عن اختبار <em>قابلية الاستخدام وإمكانية الوصول</em> مع المستخدمين الفعليين.
+            </div>
+
+            <button type="button" class="btn btn-full" onclick="switchMainTab('mcq')">🚀 ابدأ الواجب الآن</button>
+        </section>
+    </div>
+
+    <!-- تبويب 2: الاختياري -->
+    <div class="tab-content" id="tab-mcq">
+        <section class="card" id="mcq-setup">
+            <h2>📝 الجزء الأول: 20 سؤال اختياري (تصميم المعلومات وتجربة المستخدم)</h2>
+            <p style="color:var(--text-muted); margin-top:0;">حل إلكتروني تفاعلي — اختر الإجابة الصحيحة لكل سؤال وتحقق منها فورياً مع عرض التعليل.</p>
+            <div class="field-group">
+                <label class="field-label" for="student-name-input">👤 اسمك الثلاثي:</label>
+                <input type="text" class="text-input" id="student-name-input" placeholder="اكتب اسمك الثلاثي هنا..." oninput="handleNameInput(this.value)">
+                <div class="inline-msg error" id="setup-error">⚠️ برجاء كتابة اسمك الثلاثي أولاً قبل بدء الاختياري.</div>
+            </div>
+            <button type="button" class="btn btn-full" onclick="startMcq()">🚀 ابدأ الاختياري</button>
+        </section>
+
+        <section class="card" id="mcq-container" style="display:none;">
+            <div class="mcq-header-row">
+                <h2 id="mcq-title" style="margin:0;">السؤال 1 من 20</h2>
+                <div class="mcq-header-badges">
+                    <span class="badge badge-accent" id="mcq-progress">1 من 20</span>
+                    <span class="badge badge-success" id="mcq-completion-badge">تم حل 0 من 20 (0%)</span>
+                </div>
+            </div>
+
+            <div class="mcq-dots-grid" id="mcq-dots-grid" aria-label="خريطة التنقل بين الأسئلة"></div>
+
+            <div id="mcq-area"></div>
+            <div id="mcq-feedback"></div>
+
+            <div class="nav-controls">
+                <button type="button" class="btn btn-secondary" id="prev-mcq" onclick="navigateMcq(-1)">السابق</button>
+                <button type="button" class="btn" onclick="checkMcq()">🔍 تحقق</button>
+                <button type="button" class="btn btn-secondary" id="next-mcq" onclick="navigateMcq(1)">التالي</button>
+            </div>
+
+            <button type="button" class="btn btn-success btn-full" style="margin-top:var(--space-lg);" onclick="finishMcq()">✔ إنهاء الاختياري والانتقال للمقالي</button>
+        </section>
+    </div>
+
+    <!-- تبويب 3: المقالي -->
+    <div class="tab-content" id="tab-essay">
+        <section class="card" id="essay-container">
+            <h2>✍️ الجزء الثاني: 10 أسئلة مقالية (تصميم الويب وتجربة المستخدم)</h2>
+
+
+            <!-- وضع الحل الإلكتروني -->
+            <div class="mode-content active" id="mode-electronic">
+                <div class="info-block success">
+                    💡 اكتب إجابة كل سؤال في المربع المخصص له (تُحسب الإجابة مكتملة عند كتابة 10 أحرف فأكثر).
+                </div>
+                <div id="essay-electronic-items"></div>
+            </div>
+
+            <button type="button" class="btn btn-success btn-full" style="margin-top:var(--space-lg);" onclick="finishEssay()">✔ إنهاء الواجب وعرض النتيجة النهائية</button>
+        </section>
+    </div>
+
+    <!-- تبويب 4: النتيجة -->
+    <div class="tab-content" id="tab-result">
+        <section class="card" id="result-container">
+            <h2>🎉 نتيجة الواجب والتقرير الشامل</h2>
+
+            <div class="score-kpis" id="score-kpis">
+                <div class="kpi-card">
+                    <div class="kpi-label">📊 النتيجة النهائية</div>
+                    <div class="kpi-val" id="kpi-overall">0%</div>
+                </div>
+                <div class="kpi-card is-success">
+                    <div class="kpi-label">📝 الاختياري (20 سؤال)</div>
+                    <div class="kpi-val" id="kpi-mcq">0/20</div>
+                </div>
+                <div class="kpi-card is-warning">
+                    <div class="kpi-label">✍️ المقالي (10 أسئلة)</div>
+                    <div class="kpi-val" id="kpi-essay">0/10</div>
+                </div>
+            </div>
+
+            <p id="score-summary" style="color:var(--text-muted);font-size:1.05rem;line-height:1.9;"></p>
+
+            <div class="certificate-box" id="certificate">
+                <h2>📜 شهادة إتمام واجب</h2>
+                <p style="margin:0;color:var(--text-muted);">تشهد منصة كودجي التعليمية بأن الطالب/الطالبة:</p>
+                <div class="student-name" id="cert-name">طالب منصة كودجي</div>
+                <p style="margin:0;">قد أتم بنجاح واجب <strong>الدرس الثاني (الوحدة الرابعة): تصميم المعلومات وتجربة المستخدم للمواقع الإلكترونية</strong></p>
+                <div class="cert-score" id="cert-score">🌟 النتيجة النهائية: 0%</div>
+                <div id="cert-date" style="margin-top:var(--space-md);font-size:0.88rem;color:var(--text-muted);">📅 التقييم الآلي — منصة كودجي 🤖</div>
+            </div>
+
+            <div style="margin-top:var(--space-lg);">
+                <button type="button" class="btn btn-copy" onclick="copyReportToClipboard()">
+                    📋 انسخ التقرير وارسله عبر الواتساب لمهندس أندرو 01555772562
+                </button>
+                <div class="whatsapp-hint">
+                    💡 بعد الضغط على الزر، افتح تطبيق واتساب وألصق التقرير (<bdi dir="ltr">Paste</bdi>) وأرسله للمهندس أندرو مجدي.
+                </div>
+            </div>
+
+            <div id="report-details-container" class="report-details"></div>
+
+            <div class="result-actions">
+                <button type="button" class="btn btn-secondary" id="reset-btn" onclick="handleResetAssignment(this)">🔄 إعادة الواجب من البداية</button>
+            </div>
+        </section>
+    </div>
+</div>
+
+<api-shim></api-shim>
+
+<script>
+    // ============================================================
+    // بيانات أسئلة الاختياري (20 سؤال) — الوحدة الرابعة: الدرس الثاني
+    // ============================================================
+    const mcqQuestions = [
+        {
+            q: `بمَ يبدأ تصميم الويب الجيد وفقاً للدرس الثاني من الوحدة الرابعة؟`,
+            opts: [
+                `بفهم المستخدم واحتياجاته وسياق استخدامه لا على ذوق المصمم فقط`,
+                `باختيار الألوان والزخارف البصرية أولاً قبل تحديد المحتوى`,
+                `بكتابة أكواد الخادم وقواعد البيانات ثم تصميم الشاشات`,
+                `بتقليد تصميم أكبر عدد ممكن من المواقع المنافسة`
+            ],
+            ans: 0,
+            exp: `التصميم الناجح يبدأ من فهم ما يحتاجه المستخدم والمهمة التي يريد إنجازها وسياق الاستخدام، لأن الموقع قد يبدو منطقياً لمصممه لكنه يربك زواره.`
+        },
+        {
+            q: `ما المقصود بمصطلح «شخصية المستخدم (Persona)» في تصميم الويب؟`,
+            opts: [
+                `ملف تعريفي لمبرمج الواجهة الخلفية في المشروع`,
+                `تمثيل لنمط أو فئة من المستخدمين يستند قدر الإمكان إلى بحث أو بيانات عن أهدافهم واحتياجاتهم وسياقهم`,
+                `قائمة بأعطال الخادم وأخطاء الشبكة التي تواجه الزوار`,
+                `نموذج أولي ملون للصفحة الرئيسية للموقع`
+            ],
+            ans: 1,
+            exp: `شخصية المستخدم (Persona) هي تمثيل لنمط من المستخدمين مبني على بيانات وبحث حول الأهداف والاحتياجات والسلوك والتحديات وسياق الاستخدام.`
+        },
+        {
+            q: `ما الفائدة الأساسية من استخدام «شخصية المستخدم (Persona)» في مشاريع تصميم المواقع؟`,
+            opts: [
+                `زيادة سرعة تحميل الصور والملفات عبر الشبكة`,
+                `مساعدة الفريق على مناقشة احتياجات نمط من المستخدمين بدقة بدلاً من الاعتماد على الافتراضات الشخصية`,
+                `إلغاء الحاجة لاختبار الموقع مع المستخدمين الفعليين`,
+                `حماية الموقع من هجمات انتحال الهوية`
+            ],
+            ans: 1,
+            exp: `تساعد شخصية المستخدم الفريق على مناقشة احتياجات شريحة حقيقية من المستخدمين بدل الافتراضات الفردية، مع ملاحظة أنها أداة ممكنة وليست خطوة إلزامية دائماً.`
+        },
+        {
+            q: `أي من الخيارات التالية لا يُعد معلومة مناسبة لإدراجها عند إعداد «شخصية المستخدم (Persona)»؟`,
+            opts: [
+                `غرض المستخدم من استخدام الموقع الإلكتروني`,
+                `التحديات التي يواجهها المستخدم`,
+                `أداء خادم الموقع الإلكتروني`,
+                `عمر المستخدم ومهنته (عندما يكونان مهمين للتصميم)`
+            ],
+            ans: 2,
+            exp: `أداء خادم الموقع يخص البنية التقنية للخادم ولا يخص احتياجات المستخدم أو سلوكه؛ بينما العمر والمهنة يُضافان فقط إذا كانا مهمين للتصميم.`
+        },
+        {
+            q: `ما المصطلح المستخدم لمخطط أولي يوضح أماكن المعلومات والعناصر وأولوياتها في صفحة الويب قبل إضافة أي ألوان أو زخارف؟`,
+            opts: [
+                `شخصية المستخدم (Persona)`,
+                `المخطط الهيكلي (Wireframe)`,
+                `مبدأ التكرار (Repetition)`,
+                `تحسين محركات البحث (SEO)`
+            ],
+            ans: 1,
+            exp: `المخطط الهيكلي (Wireframe) هو مخطط تخطيطي يحدد مواضع العناصر وأولوياتها بمعزل عن الألوان والخطوط والزخارف النهائية.`
+        },
+        {
+            q: `لماذا يُنشئ المصمم مخططاً هيكلياً (Wireframe) قبل اختيار الألوان والخطوط النهائية؟`,
+            opts: [
+                `لتضمين الزخارف النهائية والألوان في نسخة سريعة`,
+                `لتحديد أماكن العناصر وأولوياتها وتسهيل اتفاق أصحاب المصلحة والفريق التقني بمعزل عن المظهر البصري`,
+                `لقياس سرعة استجابة قاعدة البيانات`,
+                `لإضافة السلوك التفاعلي عبر لغة JavaScript`
+            ],
+            ans: 1,
+            exp: `المخطط الهيكلي يركز الانتباه على توزيع المعلومات وأولوياتها وتسهيل التوافق بين أصحاب المصلحة والفريق التقني قبل استهلاك الوقت في الألوان والخطوط.`
+        },
+        {
+            q: `ما المقصود باختصار مبادئ التصميم الأربعة (CRAP)؟`,
+            opts: [
+                `التباين، التكرار، المحاذاة، والتقارب`,
+                `التشفير، التوجيه، المصادقة، والحماية`,
+                `الألوان، الصور، الخطوط، والروابط`,
+                `السرعة، الأمان، التفاعلية، والاستجابة`
+            ],
+            ans: 0,
+            exp: `الأحرف الأربعة CRAP تشير إلى: Contrast (التباين)، Repetition (التكرار)، Alignment (المحاذاة)، وProximity (التقارب).`
+        },
+        {
+            q: `أي من الخيارات التالية غير مدرج ضمن المبادئ الأربعة للتصميم (CRAP)؟`,
+            opts: [
+                `التباين (Contrast)`,
+                `المحاذاة (Alignment)`,
+                `التشفير (Encryption)`,
+                `التقارب (Proximity)`
+            ],
+            ans: 2,
+            exp: `التشفير (Encryption) تقنية أمن سيبراني لحماية البيانات وليس من مبادئ التصميم البصري CRAP.`
+        },
+        {
+            q: `أي مبدأ من مبادئ (CRAP) يُعنى بإبراز المعلومات المهمة والإشارة بصرياً إلى الأولوية، مثل جعل العناوين كبيرة وغامقة لتمييزها عن نص المحتوى؟`,
+            opts: [
+                `التكرار (Repetition)`,
+                `المحاذاة (Alignment)`,
+                `التقارب (Proximity)`,
+                `التباين (Contrast)`
+            ],
+            ans: 3,
+            exp: `التباين (Contrast) يبرز العناصر المهمة والأزرار والعناوين عبر فروق بصرية واضحة في الحجم والوزن واللون دون الاعتماد على اللون وحده.`
+        },
+        {
+            q: `لماذا يجب مراعاة عدم الاعتماد على «اللون وحده» عند تطبيق مبدأ التباين (Contrast)؟`,
+            opts: [
+                `لأن الألوان تبطئ سرعة الخادم`,
+                `لمراعاة سهولة القراءة وإمكانية الوصول للأشخاص ضعاف البصر أو ذوي عمى الألوان`,
+                `لأن المتصفحات الحديثة لا تدعم الألوان المتعددة`,
+                `لأن مبدأ التكرار يمنع استخدام أكثر من لون واحد`
+            ],
+            ans: 1,
+            exp: `الاعتماد على اللون وحده قد يمنع ضعاف البصر أو المصابين بعمى الألوان من التمييز، لذا يُدمج اللون مع الحجم والوزن والرموز أو النصوص الواضحة.`
+        },
+        {
+            q: `ماذا يفعل مبدأ «التكرار (Repetition)» في تصميم صفحات الموقع الإلكتروني؟`,
+            opts: [
+                `يكرر نفس المحتوى النصي في كل صفحة لزيادة عدد الكلمات`,
+                `يكرر خصائص معينة كاللون والحجم والخط ونمط العناوين لتحقيق الاتساق ومساعدة المستخدم على التنقل دون تشتت`,
+                `يجمع العناصر المتشابهة في زاوية واحدة من الصفحة`,
+                `يجبر المستخدم على إعادة تسجيل الدخول في كل صفحة`
+            ],
+            ans: 1,
+            exp: `التكرار يوحّد الهوية البصرية للموقع عبر تكرار أنماط الخطوط والألوان والأزرار، مما يمنح المستخدم ألفة وسهولة في التنقل.`
+        },
+        {
+            q: `أي من المبادئ الأربعة للتصميم يُعنى بمحاذاة مواضع العناصر إلى خط أساس مشترك وفق شبكة التصميم واتجاه اللغة (مثل محاذاة الحواف اليمنى للنص العربي)؟`,
+            opts: [
+                `التباين (Contrast)`,
+                `التكرار (Repetition)`,
+                `المحاذاة (Alignment)`,
+                `التقارب (Proximity)`
+            ],
+            ans: 2,
+            exp: `المحاذاة (Alignment) تمنح الشاشة نظاماً بصرياً متناسقاً بربط العناصر بخطوط شبكة مشتركة تراعي اتجاه اللغة.`
+        },
+        {
+            q: `ما المبدأ التصميمي المسؤول عن تجميع المعلومات المرتبطة (كصور المنتجات وأسمائها وأسعارها) قريبة من بعضها في الشاشة؟`,
+            opts: [
+                `التقارب (Proximity)`,
+                `التباين (Contrast)`,
+                `التكرار (Repetition)`,
+                `المحاذاة (Alignment)`
+            ],
+            ans: 0,
+            exp: `التقارب (Proximity) يضع المعلومات ذات الصلة معاً في وحدة بصرية واحدة ليفهم المستخدم ارتباطها فوراً دون بحث أو تشتت.`
+        },
+        {
+            q: `ما المصطلح الدقيق الذي يعبر عن نهج «التصميم المتمحور حول المستخدم (UCD)»؟`,
+            opts: [
+                `إعطاء الأولوية للتصميم الذي يجده المطور سهل البرمجة`,
+                `نهج تصميم يجعل فهم المستخدمين واحتياجاتهم وسياق استخدامهم أساساً لقرارات التصميم`,
+                `الاعتماد المطلق على ذوق المصمم الفردي دون اختبار`,
+                `استخدام أكبر عدد ممكن من المؤثرات البصرية الحديثة`
+            ],
+            ans: 1,
+            exp: `التصميم المتمحور حول المستخدم (User-Centered Design) يضع المستخدم الفعلي واحتياجاته ومهمته وسياق استخدامه في صميم كل قرار تصميمي.`
+        },
+        {
+            q: `ما الترتيب الصحيح لسلسلة التخطيط والتصميم التي تلخص الدرس الثاني؟`,
+            opts: [
+                `المخطط الهيكلي ← التلوين النهائي ← شخصية المستخدم ← الاختبار`,
+                `شخصية المستخدم (من) ← المخطط الهيكلي (أين) ← مبادئ CRAP (اجعله واضحاً) ← UCD (قرّر لصالح المستخدم)`,
+                `مبادئ CRAP ← شخصية المستخدم ← التشفير ← المخطط الهيكلي`,
+                `اختبار الموقع ← اختيار الخطوط ← المخطط الهيكلي ← فهم المستخدم`
+            ],
+            ans: 1,
+            exp: `سلسلة خلاصة الدرس تبدأ بتحديد المستخدم (Persona)، ثم مواضع العناصر (Wireframe)، ثم تنظيم الوضوح البصري (CRAP)، ضمن نهج شامل لصالح المستخدم (UCD).`
+        },
+        {
+            q: `ما المصطلح الذي يشير إلى مدى سهولة وفاعلية إنجاز المستخدم للمهمة المطلوبة داخل الموقع الإلكتروني؟`,
+            opts: [
+                `إمكانية الوصول (Accessibility)`,
+                `قابلية الاستخدام (Usability)`,
+                `التقارب الهيكلي (Proximity)`,
+                `التصميم المتجاوب (Responsive Design)`
+            ],
+            ans: 1,
+            exp: `قابلية الاستخدام (Usability) تقيس مدى سهولة وسرعة وفاعلية تمكن المستخدم من إتمام مهمته داخل الموقع.`
+        },
+        {
+            q: `أي من العبارات التالية تعبر بدقة عن مفهوم «إمكانية الوصول (Accessibility)» في تصميم الويب؟`,
+            opts: [
+                `تصميم المحتوى والواجهة بحيث يمكن لأصحاب القدرات والاحتياجات المختلفة استخدام الموقع والتفاعل معه بمن فيهم ذوو الإعاقة`,
+                `تقليل حجم الصور لتسريع فتح الموقع على الهواتف`,
+                `وضع روابط التواصل الاجتماعي في أعلى كل صفحة`,
+                `منح صلاحيات الإدارة لمصمم الموقع فقط`
+            ],
+            ans: 0,
+            exp: `إمكانية الوصول (Accessibility) تضمن ألا يُحرم أي مستخدم — بمن فيهم ضعاف البصر أو ذوو الإعاقات الحركية أو السمعية — من التفاعل الفعال مع الموقع.`
+        },
+        {
+            q: `هل يكفي تطبيق المبادئ البصرية الأربعة (CRAP) وحدها لتحقيق قابلية الاستخدام وإمكانية الوصول بالكامل؟`,
+            opts: [
+                `نعم، لأن وضوح الشكل البصري يضمن تلقائياً نجاح تجربة جميع المستخدمين`,
+                `لا، لأن قابلية الاستخدام وإمكانية الوصول هدفان مستقلان يحتاجان اختباراً ومعايير مناسبة مع المستخدمين`,
+                `نعم، بشرط استخدام مبدأ التباين في الصفحة الرئيسية فقط`,
+                `لا، لأن المبادئ البصرية لا تُستخدم إلا في التطبيقات المكتبية`
+            ],
+            ans: 1,
+            exp: `المبادئ البصرية (CRAP) تنظم الشكل وتزيد وضوحه، لكن قابلية الاستخدام وإمكانية الوصول تتطلبان معايير واختبارات فعلية (مثل التوافق مع قارئات الشاشة وسهولة إتمام المهام).`
+        },
+        {
+            q: `في مشروع موقع عيادة مجتمعية، ما الذي يوضح مراعاة «إمكانية الوصول» مقارنة بـ «النفاذ الرقمي»؟`,
+            opts: [
+                `توفير نسخة نصية متباينة ومتوافقة مع قارئ الشاشة لضعيف البصر، وتخفيف حجم الصفحة لمن لا يتوفر لديه إنترنت منزلي سريع`,
+                `إضافة فيديوهات عالية الدقة في الخلفية لجميع الزوار`,
+                `إلغاء ساعات العمل والاعتماد على الدردشة الفورية فقط`,
+                `تغيير ألوان العيادة يومياً لجذب الانتباه`
+            ],
+            ans: 0,
+            exp: `مستخدم ضعيف البصر يحتاج معايير إمكانية الوصول (تباين كافٍ، نصوص بديلة، دعم قارئ الشاشة)، بينما من يفتقر لإنترنت منزلي يحتاج صفحات خفيفة وسريعة التحميل في النفاذ الرقمي.`
+        },
+        {
+            q: `كيف تتعامل دورة التصميم المتمحور حول المستخدم (UCD) مع الحلول المقترحة للموقع؟`,
+            opts: [
+                `تنفذ التصميم مرة واحدة وتعتبره نهائياً فور النشر`,
+                `تختبر الحل مع المستخدمين الفعليين وتكرر التحسين استناداً إلى نتائج الملاحظة والتقييم`,
+                `تستبدل آراء المستخدمين برأي مدير التسويق فقط`,
+                `تتجنب أي تعديل على المخطط الهيكلي بعد رسمه`
+            ],
+            ans: 1,
+            exp: `نهج UCD عملية تكرارية مستمرة: فهم المستخدم ← تنظيم المعلومات ← تصميم الحل ← اختباره مع المستخدمين ← التحسين المتكرر.`
+        }
+    ];
+
+    // ============================================================
+    // بيانات الأسئلة المقالية (10 أسئلة) — الوحدة الرابعة: الدرس الثاني
+    // ============================================================
+    const essayQuestions = [
+        { q: `اشرح لماذا يبدأ تصميم الويب الجيد من فهم المستخدم واحتياجاته وسياق استخدامه بدلاً من الاعتماد على ذوق المصمم فقط.` },
+        { q: `عرّف «شخصية المستخدم (Persona)»، وبيّن كيف تسهم في مساعدة فريق العمل على مناقشة احتياجات نمط معين من المستخدمين بدقة بدلاً من الافتراضات الشخصية، مع ذكر أمثلة للبيانات المناسبة وغير المناسبة لإدراجها.` },
+        { q: `اشرح لماذا يُنشئ المصمم مخططاً هيكلياً (Wireframe) قبل اختيار الألوان والخطوط النهائية، وكيف يسهّل ذلك الاتفاق بين أصحاب المصلحة والفريق التقني.` },
+        { q: `اذكر مبادئ التصميم الأربعة (CRAP) مع تعريف مختصر لكل مبدأ ومثال تطبيقي لكيفية استخدامه داخل صفحة ويب عربية.` },
+        { q: `وضّح بالتفصيل كيف يسهم تطبيق مبدأ «التباين (Contrast)» في إبراز العناوين والأزرار المهمة، ولماذا يجب عدم الاعتماد على اللون وحده عند تطبيقه.` },
+        { q: `قارن بين مبدأ «التكرار (Repetition)» ومبدأ «التقارب (Proximity)» من حيث الأثر البصري والوظيفي المترتب على كل منهما في تنظيم محتوى صفحات الويب.` },
+        { q: `بيّن بالأمثلة كيف يطبق مصمم المواقع مبدأ «المحاذاة (Alignment)» لإنشاء نظام بصري متناسق على الشاشة وفقاً لشبكة التصميم واتجاه اللغة العربية.` },
+        { q: `عرّف كلاً من «قابلية الاستخدام (Usability)» و«إمكانية الوصول (Accessibility)»، واشرح كيف يؤدي تجاهل معايير إمكانية الوصول إلى حرمان فئات معينة من المستخدمين (مثل ضعاف البصر) من التفاعل الفعّال مع الموقع.` },
+        { q: `تحدث بالتفصيل عن الخطوات المتسلسلة لعملية «التصميم المتمحور حول المستخدم (UCD)»، بدءاً من دراسة الاحتياجات مروراً بتنظيم المعلومات ووصولاً إلى الاختبار والتحسين التكراري.` },
+        { q: `تطبيق هندسي (فكّر كمهندس): تريد عيادة مجتمعية إنشاء موقع بسيط لعرض ساعات العمل والخدمات والاتجاهات. حدد احتياجات مستخدم ضعيف البصر، واقترح تحسيناً واحداً من مبادئ CRAP يخدمه مع توضيح ما ستتخلى عنه (زخرفة أو ميزة) لتقديم تجربة أفضل.` }
+    ];
+
+    // ============================================================
+    // متغيرات الحالة
+    // ============================================================
+    let studentName = '';
+    let currentMcqIndex = 0;
+    let mcqAnswers = new Array(mcqQuestions.length).fill(null);
+    let mcqChecked = new Array(mcqQuestions.length).fill(false);
+    let essayElectronicAnswers = new Array(essayQuestions.length).fill('');
+    let mcqFinished = false;
+    let essayFinished = false;
+    let mcqTimer = null;
+    let timeLeft = 5400;
+    let quizStarted = false;
+    let toastTimer = null;
+
+    // ============================================================
+    // أدوات المساعدة والإشعارات المدمجة (بدون alert / confirm)
+    // ============================================================
+    function showToast(message, variant) {
+        const toast = document.getElementById('toast-banner');
+        if (!toast) return;
+        toast.textContent = message;
+        toast.className = 'toast-banner show';
+        if (variant === 'error') toast.classList.add('is-error');
+        else if (variant === 'warning') toast.classList.add('is-warning');
+        if (toastTimer) clearTimeout(toastTimer);
+        toastTimer = setTimeout(function() {
+            toast.classList.remove('show');
+        }, 3800);
+    }
+
+    function setInlineMessage(id, text, type) {
+        const el = document.getElementById(id);
+        if (!el) return;
+        if (!text) {
+            el.className = 'inline-msg';
+            el.textContent = '';
+            return;
+        }
+        el.textContent = text;
+        el.className = `inline-msg show ${type || 'error'}`;
+    }
+
+    function scrollToTopPage() {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // ============================================================
+    // حفظ واستعادة الحالة عبر notebookAppApi
+    // ============================================================
+    async function persistState() {
+        if (!window.notebookAppApi || typeof window.notebookAppApi.setAppState !== 'function') return;
+        try {
+            const payload = {
+                studentName: studentName,
+                currentMcqIndex: currentMcqIndex,
+                mcqAnswers: mcqAnswers,
+                mcqChecked: mcqChecked,
+                essayElectronicAnswers: essayElectronicAnswers,
+                mcqFinished: mcqFinished,
+                essayFinished: essayFinished,
+                timeLeft: timeLeft,
+                quizStarted: quizStarted
+            };
+            await window.notebookAppApi.setAppState(payload);
+        } catch (e) {
+            // Silent fail inside sandbox if needed
+        }
+    }
+
+    async function restoreState() {
+        if (!window.notebookAppApi || typeof window.notebookAppApi.getAppState !== 'function') return;
+        try {
+            const state = await window.notebookAppApi.getAppState();
+            if (!state || typeof state !== 'object') return;
+
+            if (typeof state.studentName === 'string') {
+                studentName = state.studentName;
+                const nameInput = document.getElementById('student-name-input');
+                if (nameInput) nameInput.value = studentName;
+            }
+            if (Array.isArray(state.mcqAnswers) && state.mcqAnswers.length === mcqQuestions.length) {
+                mcqAnswers = state.mcqAnswers;
+            }
+            if (Array.isArray(state.mcqChecked) && state.mcqChecked.length === mcqQuestions.length) {
+                mcqChecked = state.mcqChecked;
+            }
+            if (typeof state.currentMcqIndex === 'number' && state.currentMcqIndex >= 0 && state.currentMcqIndex < mcqQuestions.length) {
+                currentMcqIndex = state.currentMcqIndex;
+            }
+            if (Array.isArray(state.essayElectronicAnswers) && state.essayElectronicAnswers.length === essayQuestions.length) {
+                essayElectronicAnswers = state.essayElectronicAnswers;
+            }
+            if (typeof state.timeLeft === 'number' && state.timeLeft > 0) {
+                timeLeft = state.timeLeft;
+            }
+            mcqFinished = Boolean(state.mcqFinished);
+            essayFinished = Boolean(state.essayFinished);
+            quizStarted = Boolean(state.quizStarted);
+
+            if (quizStarted) {
+                const setup = document.getElementById('mcq-setup');
+                const container = document.getElementById('mcq-container');
+                if (setup) setup.style.display = 'none';
+                if (container) container.style.display = 'block';
+                loadMcqQuestion(currentMcqIndex);
+                if (!mcqFinished) startTimerLoop();
+            }
+        } catch (e) {
+            // Ignore corrupted state
+        }
+    }
+
+    // ============================================================
+    // إدارة مفتاح API للمحاكاة
+    // ============================================================
+
+
+
+
+    // ============================================================
+    // التنقل والتقدم العام
+    // ============================================================
+    function switchMainTab(tab) {
+        document.querySelectorAll('.tab-content').forEach(function(el) {
+            el.classList.remove('active');
+        });
+        const targetContent = document.getElementById('tab-' + tab);
+        if (targetContent) targetContent.classList.add('active');
+
+        document.querySelectorAll('.tab-nav-btn').forEach(function(el) {
+            el.classList.remove('active');
+        });
+        const targetBtn = document.querySelector(`.tab-nav-btn[data-tab="${tab}"]`);
+        if (targetBtn) targetBtn.classList.add('active');
+
+        if (tab === 'essay') {
+            renderElectronicItems();
+        } else if (tab === 'result') {
+            showResult();
+        }
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function updateProgress() {
+        const total = mcqQuestions.length + essayQuestions.length;
+        let mcqDone = 0;
+        mcqAnswers.forEach(function(ans) {
+            if (ans !== null && ans !== undefined) mcqDone++;
+        });
+
+        let essayDone = 0;
+        {
+            essayElectronicAnswers.forEach(function(a) {
+                if ((a || '').trim().length >= 10) essayDone++;
+            });
+        }
+
+        const totalDone = mcqDone + essayDone;
+        const pct = Math.min(100, Math.round((totalDone / total) * 100));
+        const fill = document.getElementById('progress-fill');
+        if (fill) fill.style.width = pct + '%';
+
+        const mcqPct = Math.round((mcqDone / mcqQuestions.length) * 100);
+        const compBadge = document.getElementById('mcq-completion-badge');
+        if (compBadge) compBadge.textContent = `تم حل ${mcqDone} من ${mcqQuestions.length} (${mcqPct}%)`;
+    }
+
+    // ============================================================
+    // الجزء الأول: الاختياري
+    // ============================================================
+    function handleNameInput(val) {
+        studentName = val.trim();
+        if (studentName) setInlineMessage('setup-error', '', '');
+        persistState();
+    }
+
+    function formatTime(sec) {
+        const mins = Math.floor(sec / 60);
+        const secs = sec % 60;
+        return (mins < 10 ? '0' + mins : mins) + ':' + (secs < 10 ? '0' + secs : secs);
+    }
+
+    function startTimerLoop() {
+        const timerBox = document.getElementById('timer-box');
+        const timerDisplay = document.getElementById('timer-display');
+        if (timerBox) timerBox.classList.add('is-visible');
+        if (timerDisplay) timerDisplay.textContent = formatTime(timeLeft);
+
+        if (mcqTimer) clearInterval(mcqTimer);
+        mcqTimer = setInterval(function() {
+            timeLeft--;
+            if (timerDisplay) timerDisplay.textContent = formatTime(Math.max(0, timeLeft));
+            if (timerBox && timeLeft <= 300) timerBox.classList.add('is-urgent');
+            if (timeLeft % 15 === 0) persistState();
+            if (timeLeft <= 0) {
+                clearInterval(mcqTimer);
+                showToast('⏰ انتهى وقت الاختياري! تم نقلك إلى الأسئلة المقالية.', 'warning');
+                finishMcq();
+            }
+        }, 1000);
+    }
+
+    function startMcq() {
+        const nameInput = document.getElementById('student-name-input');
+        const val = nameInput ? nameInput.value.trim() : '';
+        if (!val) {
+            setInlineMessage('setup-error', '⚠️ برجاء كتابة اسمك الثلاثي أولاً قبل بدء الاختياري.', 'error');
+            if (nameInput) nameInput.focus();
+            return;
+        }
+        setInlineMessage('setup-error', '', '');
+        studentName = val;
+        quizStarted = true;
+
+        const setup = document.getElementById('mcq-setup');
+        const container = document.getElementById('mcq-container');
+        if (setup) setup.style.display = 'none';
+        if (container) container.style.display = 'block';
+
+        startTimerLoop();
+        loadMcqQuestion(currentMcqIndex);
+        persistState();
+    }
+
+    function renderMcqDots() {
+        const grid = document.getElementById('mcq-dots-grid');
+        if (!grid) return;
+        let html = '';
+        for (let i = 0; i < mcqQuestions.length; i++) {
+            let cls = 'q-dot';
+            if (i === currentMcqIndex) cls += ' is-current';
+            if (mcqChecked[i] && mcqAnswers[i] !== null) {
+                cls += (mcqAnswers[i] === mcqQuestions[i].ans) ? ' is-checked-ok' : ' is-checked-bad';
+            } else if (mcqAnswers[i] !== null) {
+                cls += ' is-answered';
+            }
+            html += `<button type="button" class="${cls}" onclick="jumpToMcq(${i})" title="السؤال ${i + 1}">${i + 1}</button>`;
+        }
+        grid.innerHTML = html;
+    }
+
+    function jumpToMcq(index) {
+        if (index >= 0 && index < mcqQuestions.length) {
+            currentMcqIndex = index;
+            loadMcqQuestion(currentMcqIndex);
+            persistState();
+        }
+    }
+
+    function loadMcqQuestion(index) {
+        const q = mcqQuestions[index];
+        if (!q) return;
+
+        const titleEl = document.getElementById('mcq-title');
+        const progEl = document.getElementById('mcq-progress');
+        if (titleEl) titleEl.textContent = `السؤال ${index + 1} من ${mcqQuestions.length}`;
+        if (progEl) progEl.textContent = `${index + 1} من ${mcqQuestions.length}`;
+
+        const area = document.getElementById('mcq-area');
+        if (area) {
+            let html = `<div class="question-text">${q.q}</div>`;
+            html += `<ul class="options-list">`;
+            q.opts.forEach(function(opt, oi) {
+                const isSelected = mcqAnswers[index] === oi;
+                const checked = isSelected ? 'checked' : '';
+                let itemClass = 'option-item' + (isSelected ? ' is-selected' : '');
+                if (mcqChecked[index]) {
+                    if (oi === q.ans) itemClass += ' correct';
+                    else if (isSelected && oi !== q.ans) itemClass += ' wrong';
+                }
+                html += `
+                    <li class="${itemClass}" onclick="selectMcqOption(${index}, ${oi})" id="mcq-opt-${index}-${oi}">
+                        <input type="radio" name="mcq-${index}" id="mcq-radio-${index}-${oi}" value="${oi}" ${checked} onchange="selectMcqOption(${index}, ${oi})">
+                        <label for="mcq-radio-${index}-${oi}">${opt}</label>
+                    </li>
+                `;
+            });
+            html += `</ul>`;
+            area.innerHTML = html;
+        }
+
+        if (mcqChecked[index]) {
+            renderMcqFeedback(index);
+        } else {
+            const fb = document.getElementById('mcq-feedback');
+            if (fb) fb.innerHTML = '';
+        }
+
+        const prevBtn = document.getElementById('prev-mcq');
+        const nextBtn = document.getElementById('next-mcq');
+        if (prevBtn) prevBtn.disabled = (index === 0);
+        if (nextBtn) nextBtn.disabled = (index === mcqQuestions.length - 1);
+
+        renderMcqDots();
+        updateProgress();
+    }
+
+    function selectMcqOption(qIndex, optIdx) {
+        mcqAnswers[qIndex] = optIdx;
+        mcqChecked[qIndex] = false;
+        const radio = document.getElementById(`mcq-radio-${qIndex}-${optIdx}`);
+        if (radio) radio.checked = true;
+
+        document.querySelectorAll('#mcq-area .option-item').forEach(function(item, idx) {
+            item.classList.remove('correct', 'wrong', 'is-selected');
+            if (idx === optIdx) item.classList.add('is-selected');
+        });
+
+        const fb = document.getElementById('mcq-feedback');
+        if (fb) fb.innerHTML = '';
+
+        renderMcqDots();
+        updateProgress();
+        persistState();
+    }
+
+    function renderMcqFeedback(index) {
+        const q = mcqQuestions[index];
+        const selected = mcqAnswers[index];
+        const fb = document.getElementById('mcq-feedback');
+        if (!fb || !q) return;
+
+        if (selected === null || selected === undefined) {
+            fb.innerHTML = `<div class="feedback-msg wrong">⚠️ لم تختر إجابة بعد لهذا السؤال. اختر أحد البدائل ثم اضغط تحقق.</div>`;
+            return;
+        }
+
+        const isCorrect = (q.ans === selected);
+        if (isCorrect) {
+            fb.innerHTML = `
+                <div class="feedback-msg correct">
+                    🎉 إجابة صحيحة! أحسنت.
+                    <div class="feedback-exp">💡 <strong>التفسير والتعليل:</strong> ${q.exp}</div>
+                </div>
+            `;
+        } else {
+            fb.innerHTML = `
+                <div class="feedback-msg wrong">
+                    ❌ إجابة خاطئة. الإجابة الصحيحة هي: <strong>${q.opts[q.ans]}</strong>
+                    <div class="feedback-exp">💡 <strong>التفسير والتعليل:</strong> ${q.exp}</div>
+                </div>
+            `;
+        }
+    }
+
+    function checkMcq() {
+        const q = mcqQuestions[currentMcqIndex];
+        const selected = mcqAnswers[currentMcqIndex];
+        if (selected === null || selected === undefined) {
+            renderMcqFeedback(currentMcqIndex);
+            return;
+        }
+        mcqChecked[currentMcqIndex] = true;
+        const correct = q.ans === selected;
+        document.querySelectorAll('#mcq-area .option-item').forEach(function(item, idx) {
+            item.classList.remove('correct', 'wrong');
+            if (idx === q.ans) item.classList.add('correct');
+            else if (idx === selected && !correct) item.classList.add('wrong');
+        });
+        renderMcqFeedback(currentMcqIndex);
+        renderMcqDots();
+        persistState();
+    }
+
+    function navigateMcq(delta) {
+        const newIdx = currentMcqIndex + delta;
+        if (newIdx >= 0 && newIdx < mcqQuestions.length) {
+            currentMcqIndex = newIdx;
+            loadMcqQuestion(currentMcqIndex);
+            persistState();
+        }
+    }
+
+    function finishMcq() {
+        mcqFinished = true;
+        if (mcqTimer) clearInterval(mcqTimer);
+        const timerBox = document.getElementById('timer-box');
+        if (timerBox) timerBox.classList.remove('is-visible');
+        persistState();
+        switchMainTab('essay');
+    }
+
+    // ============================================================
+    // الجزء الثاني: المقالي (إلكتروني)
+    // ============================================================
+
+    function renderElectronicItems() {
+        const container = document.getElementById('essay-electronic-items');
+        if (!container) return;
+        let html = '';
+        essayQuestions.forEach(function(q, idx) {
+            const answer = essayElectronicAnswers[idx] || '';
+            const trimmedLen = answer.trim().length;
+            const isAnswered = trimmedLen >= 10;
+            html += `
+                <div class="essay-each-item ${isAnswered ? 'answered' : ''}" id="essay-item-${idx}">
+                    <div class="essay-each-header">
+                        <span class="essay-each-num" id="essay-num-${idx}">س${idx + 1} ${isAnswered ? '✓' : ''}</span>
+                        <span class="essay-each-text">${q.q}</span>
+                    </div>
+                    <label class="field-label" for="essay-answer-${idx}" style="font-size:0.86rem; color:var(--text-muted); margin-bottom:0;">إجابة السؤال ${idx + 1}:</label>
+                    <textarea id="essay-answer-${idx}" placeholder="اكتب إجابتك التحليلية للسؤال ${idx + 1} هنا..." oninput="updateElectronicAnswer(${idx}, this.value)">${answer}</textarea>
+                    <div class="essay-char-hint">
+                        <span id="essay-status-lbl-${idx}">${isAnswered ? '✅ إجابة مسجلة' : '✏️ بانتظار الإجابة (10 أحرف على الأقل)'}</span>
+                        <span id="essay-chars-${idx}">${trimmedLen} حرف</span>
+                    </div>
+                </div>
+            `;
+        });
+        container.innerHTML = html;
+    }
+
+    function updateElectronicAnswer(idx, value) {
+        essayElectronicAnswers[idx] = value;
+        const trimmedLen = (value || '').trim().length;
+        const isAnswered = trimmedLen >= 10;
+
+        const item = document.getElementById(`essay-item-${idx}`);
+        const num = document.getElementById(`essay-num-${idx}`);
+        const lbl = document.getElementById(`essay-status-lbl-${idx}`);
+        const chars = document.getElementById(`essay-chars-${idx}`);
+
+        if (item) item.classList.toggle('answered', isAnswered);
+        if (num) num.textContent = `س${idx + 1}${isAnswered ? ' ✓' : ''}`;
+        if (lbl) lbl.textContent = isAnswered ? '✅ إجابة مسجلة' : '✏️ بانتظار الإجابة (10 أحرف على الأقل)';
+        if (chars) chars.textContent = `${trimmedLen} حرف`;
+
+        updateProgress();
+        persistState();
+    }
+
+
+
+
+
+
+
+
+
+
+
+    // ============================================================
+    // النتيجة النهائية والشهادة ونسخ تقرير الواتساب
+    // ============================================================
+    function finishEssay() {
+        essayFinished = true;
+        persistState();
+        switchMainTab('result');
+    }
+
+    function showResult() {
+        let mcqCorrect = 0;
+        let mcqAnswered = 0;
+        mcqQuestions.forEach(function(q, idx) {
+            if (mcqAnswers[idx] !== null && mcqAnswers[idx] !== undefined) mcqAnswered++;
+            if (mcqAnswers[idx] === q.ans) mcqCorrect++;
+        });
+
+        let essayAnswered = 0;
+        let essayText = '';
+        {
+            essayElectronicAnswers.forEach(function(a) {
+                if ((a || '').trim().length >= 10) essayAnswered++;
+            });
+            essayText = essayElectronicAnswers.map(function(a, i) {
+                return `س${i + 1}: ${(a || '').trim() || 'لم يجب'}`;
+            }).join('\n\n');
+        }
+
+        const mcqPercent = Math.round((mcqCorrect / mcqQuestions.length) * 100);
+        const essayGrade = window.AES ? AES.gradeAll(essayElectronicAnswers) : null;
+        const essayScore = essayGrade ? essayGrade.total : essayAnswered;
+        window._essayGrade = essayGrade;
+        const essayPercent = Math.round((essayScore / essayQuestions.length) * 100);
+        const overall = Math.round((mcqPercent + essayPercent) / 2);
+
+        const kpiOverall = document.getElementById('kpi-overall');
+        const kpiMcq = document.getElementById('kpi-mcq');
+        const kpiEssay = document.getElementById('kpi-essay');
+        if (kpiOverall) kpiOverall.textContent = `${overall}%`;
+        if (kpiMcq) kpiMcq.textContent = `${mcqCorrect}/${mcqQuestions.length} (${mcqPercent}%)`;
+        if (kpiEssay) kpiEssay.textContent = `${essayScore.toFixed(2).replace(/\.?0+$/, '')}/${essayQuestions.length} (${essayPercent}%)`;
+
+        const summaryEl = document.getElementById('score-summary');
+        if (summaryEl) {
+            summaryEl.innerHTML = `
+                تم حل <strong>${mcqAnswered}</strong> من أصل <strong>${mcqQuestions.length}</strong> سؤال اختياري (أُجيب منها <strong>${mcqCorrect}</strong> إجابة صحيحة)،
+                وإنجاز <strong>${essayAnswered}</strong> من أصل <strong>${essayQuestions.length}</strong> سؤال مقالي (تُصحَّح تلقائياً حسب المعنى).
+            `;
+        }
+
+        let reportHTML = `<h3>📋 التقرير التفصيلي الكامل</h3>`;
+        reportHTML += `<h4 style="color:var(--accent-glow);">📝 أولاً: الأسئلة الاختيارية (${mcqQuestions.length} سؤال)</h4>`;
+
+        mcqQuestions.forEach(function(q, idx) {
+            const num = idx + 1;
+            const userAns = mcqAnswers[idx];
+            const isCorrect = userAns === q.ans;
+            const correctText = q.opts[q.ans];
+            const userText = (userAns !== null && userAns !== undefined) ? q.opts[userAns] : 'لم يجب';
+            reportHTML += `
+                <div class="q-item">
+                    <div class="q-num">س${num}: ${q.q}</div>
+                    <div>📌 الإجابة الصحيحة: <span class="correct-ans">${correctText}</span></div>
+                    <div>👤 إجابتك: <span class="${isCorrect ? 'correct-ans' : 'wrong-ans'}">${userText}</span> ${isCorrect ? '✅' : '❌'}</div>
+                    <div style="color:var(--text-muted);font-size:0.88rem;margin-top:4px;">💡 التعليل: ${q.exp}</div>
+                </div>
+            `;
+        });
+
+        const modeLabel = '💻 حل إلكتروني';
+        reportHTML += `<h4 style="color:var(--warning-color);">✍️ ثانياً: الأسئلة المقالية (${essayQuestions.length} سؤال) — ${modeLabel}</h4>`;
+
+        {
+            essayQuestions.forEach(function(q, idx) {
+                const answer = (essayElectronicAnswers[idx] || '').trim() || 'لم يجب';
+                reportHTML += `
+                    <div class="q-item">
+                        <div class="q-num">س${idx + 1}: ${q.q}</div>
+                        <div>👤 إجابتك: <span class="user-ans">${answer}</span></div>
+                    </div>
+                `;
+            });
+        }
+
+        const reportContainer = document.getElementById('report-details-container');
+        if (reportContainer) reportContainer.innerHTML = reportHTML + (essayGrade ? AES.renderReport(essayGrade) : '');
+
+        const certName = document.getElementById('cert-name');
+        const certScore = document.getElementById('cert-score');
+        const certDate = document.getElementById('cert-date');
+        if (certName) certName.textContent = studentName || 'طالب منصة كودجي';
+        if (certScore) certScore.textContent = `🌟 النتيجة النهائية: ${overall}%`;
+        if (certDate) certDate.textContent = `📅 تم التقييم آلياً بواسطة منصة كودجي 🤖 — ${new Date().toLocaleDateString('ar-EG')}`;
+
+        window._resultData = {
+            mcqCorrect: mcqCorrect,
+            mcqAnswered: mcqAnswered,
+            mcqTotal: mcqQuestions.length,
+            mcqPercent: mcqPercent,
+            essayAnswered: essayAnswered,
+            essayScore: essayScore,
+            essayTotal: essayQuestions.length,
+            essayPercent: essayPercent,
+            overall: overall,
+            essayText: essayText
+        };
+    }
+
+    function copyReportToClipboard() {
+        const data = window._resultData || {};
+        const g = window._essayGrade || null;
+        const fmt = function(n) { return Number(n || 0).toFixed(2).replace(/\.?0+$/, ''); };
+        const lines = [];
+        lines.push(`مرحباً مهندس أندرو 👋`);
+        lines.push(``);
+        lines.push(`الطالب/الطالبة: ${studentName || 'طالب منصة كودجي'}`);
+        lines.push(`الدرس: الثاني (الوحدة الرابعة) — تصميم المعلومات وتجربة المستخدم للمواقع الإلكترونية`);
+        lines.push(``);
+        lines.push(`📝 *أولاً: الأسئلة الموضوعية (الاختيارية)*`);
+        lines.push(`✅ الإجابات الصحيحة: ${data.mcqCorrect || 0} من ${data.mcqTotal || 0} (${data.mcqPercent || 0}%)`);
+        lines.push(`📌 عدد الأسئلة المُجاب عنها: ${data.mcqAnswered || 0} من ${data.mcqTotal || 0}`);
+        lines.push(mcqQuestions.map(function(q, i) {
+            const a = mcqAnswers[i];
+            return `س${i + 1}${a === q.ans ? '✅' : '❌'}`;
+        }).join('  '));
+        lines.push(``);
+        lines.push(`✍️ *ثانياً: الأسئلة المقالية*`);
+        lines.push(`🎯 الدرجة: ${fmt(data.essayScore)} من ${data.essayTotal || 0} (${data.essayPercent || 0}%)`);
+        if (g && window.AES) {
+            lines.push(AES.textLines(g));
+        } else {
+            lines.push(`📌 عدد الأسئلة المُجاب عنها: ${data.essayAnswered || 0} من ${data.essayTotal || 0}`);
+        }
+        lines.push(``);
+        lines.push(`📊 *النتيجة النهائية: ${data.overall || 0}%*`);
+        lines.push(``);
+        lines.push(`تم التقييم بواسطة منصة كودجي 🤖`);
+        lines.push(`📅 ${new Date().toLocaleDateString('ar-EG')}`);
+
+        const fullReport = lines.join('\n');
+        if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+            navigator.clipboard.writeText(fullReport).then(function() {
+                showToast('✅ تم نسخ التقرير إلى الحافظة! الصقه الآن في واتساب مهندس أندرو.', 'success');
+            }).catch(function() {
+                fallbackCopy(fullReport);
+            });
+        } else {
+            fallbackCopy(fullReport);
+        }
+    }
+
+    function fallbackCopy(text) {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        try {
+            document.execCommand('copy');
+            showToast('✅ تم نسخ التقرير إلى الحافظة! الصقه الآن في واتساب مهندس أندرو.', 'success');
+        } catch (e) {
+            showToast('❌ تعذر النسخ التلقائي — يرجى نسخ التقرير يدوياً.', 'error');
+        }
+        document.body.removeChild(ta);
+    }
+
+    function handleResetAssignment(btn) {
+        if (!btn) return;
+        if (btn.dataset.armed !== 'true') {
+            btn.dataset.armed = 'true';
+            btn.textContent = '⚠️ اضغط مرة أخرى لتأكيد مسح الإجابات وإعادة الواجب';
+            btn.classList.remove('btn-secondary');
+            btn.classList.add('btn-warning');
+            setTimeout(function() {
+                if (btn.dataset.armed === 'true') {
+                    btn.dataset.armed = 'false';
+                    btn.textContent = '🔄 إعادة الواجب من البداية';
+                    btn.classList.remove('btn-warning');
+                    btn.classList.add('btn-secondary');
+                }
+            }, 4500);
+            return;
+        }
+
+        btn.dataset.armed = 'false';
+        btn.textContent = '🔄 إعادة الواجب من البداية';
+        btn.classList.remove('btn-warning');
+        btn.classList.add('btn-secondary');
+
+        if (mcqTimer) clearInterval(mcqTimer);
+        currentMcqIndex = 0;
+        mcqAnswers = new Array(mcqQuestions.length).fill(null);
+        mcqChecked = new Array(mcqQuestions.length).fill(false);
+        essayElectronicAnswers = new Array(essayQuestions.length).fill('');
+        mcqFinished = false;
+        essayFinished = false;
+        timeLeft = 5400;
+        quizStarted = false;
+
+        const timerBox = document.getElementById('timer-box');
+        const setup = document.getElementById('mcq-setup');
+        const mcqContainer = document.getElementById('mcq-container');
+
+        if (timerBox) timerBox.classList.remove('is-visible', 'is-urgent');
+        if (setup) setup.style.display = 'block';
+        if (mcqContainer) mcqContainer.style.display = 'none';
+
+        renderElectronicItems();
+        updateProgress();
+        persistState();
+        switchMainTab('instructions');
+        showToast('🔄 تم إعادة تعيين الواجب بنجاح.', 'success');
+    }
+
+    // ============================================================
+    // أحداث السحب والإفلات والتمرير والتهيئة
+    // ============================================================
+
+    window.addEventListener('scroll', function() {
+        const btn = document.getElementById('scroll-top');
+        if (!btn) return;
+        btn.style.display = (window.scrollY > 360) ? 'flex' : 'none';
+    });
+
+    window.addEventListener('DOMContentLoaded', async function() {
+        renderElectronicItems();
+        await restoreState();
+        updateProgress();
+        if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === 'function') {
+            window.notebookAppApi.notifyAppReady();
+        }
+    });
+</script>
+<script id="aes-engine">
+/* ===== محرك التصحيح الآلي (AES) — المرجع: الدرس 4-2 من الكتاب المدرسي، ص 74–80 ===== */
+(function (root) {
+'use strict';
+const c = (label, w, terms) => ({ label, w, terms: terms.split('|') });
+// قاعدة المعرفة: إجابة نموذجية مأخوذة من نص الكتاب + مفاهيم موزونة (كل مفهوم له مرادفات)
+const KB = [
+ { min: 20, model: 'يبدأ تصميم الويب الجيد من فهم المستخدم واحتياجاته وسياق استخدامه والمهمة التي يريد إنجازها لا من ذوق المصمم فقط لأن الموقع قد يبدو منطقيا لمصممه لكنه يربك زواره ويعتمد التصميم على بحث وبيانات واختبار مع المستخدمين.', cs: [
+  c('فهم المستخدم واحتياجاته', 2, 'فهم المستخدم|احتياجات المستخدم|احتياجات الزوار|يحتاجه المستخدم'),
+  c('سياق الاستخدام', 1, 'سياق استخدامه|سياق الاستخدام|ظروف الاستخدام|سياق'),
+  c('المهمة التي يريد إنجازها', 1, 'المهمة التي يريد|انجاز المهمة|مهمة المستخدم|هدف المستخدم'),
+  c('ليس ذوق المصمم', 1.5, 'ذوق المصمم|التفضيلات الشخصية|الافتراضات الشخصية|رأي المصمم'),
+  c('الموقع قد يربك الزوار', 1.5, 'يربك|مربك|ارتباك|يبدو منطقيا للمصمم|صعب على الزوار')] },
+ { min: 25, model: 'شخصية المستخدم Persona تمثيل لنمط من المستخدمين يبنى قدر الإمكان على بحث أو بيانات عن أهدافهم واحتياجاتهم وسلوكهم وسياقهم وتحدياتهم وتساعد الفريق على مناقشة احتياجاتهم بدل الافتراضات الشخصية وتضاف معلومات مثل العمر أو المهنة فقط إذا كانت مهمة للتصميم ولا يعد أداء الخادم معلومة مناسبة.', cs: [
+  c('تمثيل لنمط/فئة من المستخدمين', 2, 'تمثيل لنمط|نمط من المستخدمين|فئة من المستخدمين|نوع من المستخدمين|تمثيل لنوع|تمثل مستخدم|يمثل المستخدم'),
+  c('مبنية على بحث أو بيانات', 1.5, 'بحث او بيانات|مبني على بحث|بيانات حقيقيه|على بيانات|على بحث'),
+  c('الأهداف والاحتياجات والتحديات', 1.5, 'اهداف المستخدم|احتياجاتهم|اهدافهم|تحدياتهم|سلوكهم|التحديات'),
+  c('مناقشة الاحتياجات بدل الافتراضات', 1.5, 'الافتراضات الشخصيه|بدل الافتراضات|بدلا من الافتراضات|مناقشه احتياج'),
+  c('أمثلة مناسبة (العمر/المهنة/الغرض)', 1, 'العمر|المهنه|غرض المستخدم|الغرض من'),
+  c('مثال غير مناسب (أداء الخادم)', 1, 'اداء الخادم|اداء الموقع|سرعه الخادم|الخادم')] },
+ { min: 22, model: 'المخطط الهيكلي Wireframe مخطط أولي يحدد أماكن العناصر وأولوياتها قبل إضافة أي لون أو زخرفة حتى يركز الفريق على توزيع المعلومات وبنيتها بمعزل عن التصميم البصري فإذا بدأنا بالألوان والخطوط انجرفت النقاشات إلى التفضيلات الشخصية وتحديد مكان المعلومات أولا يسهل على أصحاب المصلحة والفريق التقني الوصول إلى اتفاق.', cs: [
+  c('مخطط أولي لمواضع العناصر وأولوياتها', 2, 'مخطط اولي|اماكن العناصر|مواضع العناصر|مكان المعلومات|اولويه المعلومات|اولوياتها|توزيع المعلومات'),
+  c('قبل الألوان والزخارف', 1.5, 'قبل اضافه اي لون|قبل الالوان|قبل اختيار الالوان|قبل الزخرفه|قبل الخطوط|بمعزل عن الالوان|بدون الوان'),
+  c('التركيز على البنية', 1, 'يركز الفريق|بنيه الصفحه|البنيه|بمعزل عن التصميم'),
+  c('تجنب الانجراف للتفضيلات الشخصية', 1, 'التفضيلات الشخصيه|الانجراف|الاذواق|تفضيلات شخصيه'),
+  c('اتفاق أصحاب المصلحة', 1.5, 'اصحاب المصلحه|اتفاق|التوافق|الاتفاق'),
+  c('الفريق التقني', .5, 'الفريق التقني|المبرمجين|فريق التطوير|المطورين')] },
+ { min: 35, model: 'مبادئ التصميم الأربعة CRAP هي التباين Contrast لإبراز أهم العناصر فورا مثل جعل العناوين كبيرة والتكرار Repetition لتوحيد اللون والخط والحجم لتحقيق الاتساق والمحاذاة Alignment لمحاذاة العناصر إلى خط أساس مشترك وفق شبكة التصميم واتجاه اللغة مثل الحواف اليمنى للنص العربي والتقارب Proximity لجمع المعلومات المرتبطة قريبة من بعضها مثل صورة المنتج واسمه وسعره.', cs: [
+  c('التباين', 1, 'التباين|contrast'), c('إبراز العناصر المهمة', 1, 'ابراز|العناوين كبيره|الاولويه|تمييز'),
+  c('التكرار', 1, 'التكرار|repetition'), c('اتساق/توحيد', 1, 'الاتساق|توحيد|مظهر موحد|نفس النمط|تكرار نفس'),
+  c('المحاذاة', 1, 'المحاذاه|alignment'), c('خط أساس/شبكة/اتجاه اللغة', 1, 'خط اساس|شبكه التصميم|اتجاه اللغه|الحواف اليمنى|اليمين'),
+  c('التقارب', 1, 'التقارب|proximity'), c('تجميع المرتبط', 1, 'تجميع|المعلومات المرتبطه|قريبه من بعضها|المرتبطه معا'),
+  c('مثال تطبيقي', .5, 'صوره المنتج|سعر|الازرار|العناوين|مثال|مثلا')] },
+ { min: 28, model: 'يبرز التباين العناوين والأزرار المهمة عبر فروق واضحة في الحجم والوزن واللون حتى تظهر أولوية المعلومات فورا ولا يعتمد على اللون وحده لأن ضعاف البصر وذوي عمى الألوان قد لا يميزونه فيجب دمجه مع الحجم والوزن والرموز لضمان سهولة القراءة وإمكانية الوصول.', cs: [
+  c('إبراز الأولوية/المهم', 1.5, 'ابراز|اولويه|المهم|يميز|تمييز'),
+  c('العناوين كبيرة وغامقة', 1.5, 'العناوين|كبيره|غامقه|خط عريض|حجم الخط'),
+  c('الأزرار المهمة', 1, 'الازرار|زر'),
+  c('فروق الحجم والوزن', 1, 'الحجم والوزن|فروق|حجم|وزن'),
+  c('عدم الاعتماد على اللون وحده', 2, 'اللون وحده|لا يعتمد على اللون|عدم الاعتماد على اللون|الاعتماد على اللون'),
+  c('سهولة القراءة وإمكانية الوصول', 1.5, 'ضعاف البصر|عمى الالوان|سهوله القراءه|امكانيه الوصول|ذوي الاعاقه')] },
+ { min: 28, model: 'التكرار يكرر خصائص معينة مثل اللون والحجم والخط ونمط العناوين لتحقيق الاتساق في الموقع كله فيتنقل المستخدم دون تشتت بينما التقارب يضع المعلومات المرتبطة قريبة من بعضها كصورة المنتج واسمه وسعره فتدرك كمجموعة واحدة من أول نظرة فالتكرار أثره على الهوية والاتساق والتقارب أثره على فهم العلاقات داخل الصفحة.', cs: [
+  c('التكرار = اتساق', 1.5, 'الاتساق|التكرار يكرر|توحيد|مظهر موحد|هويه موحده'),
+  c('تكرار اللون/الحجم/الخط', 1, 'اللون والحجم|الخط|نمط العناوين|الالوان والخطوط'),
+  c('التنقل دون تشتت', 1, 'دون تشتت|التنقل|الفه|تقليل التشتت'),
+  c('التقارب = تجميع المرتبط', 1.5, 'التقارب|قريبه من بعضها|تجميع|المرتبطه'),
+  c('تُدرك كمجموعة واحدة', 1, 'مجموعه واحده|من اول نظره|وحده بصريه|فهم العلاقه'),
+  c('مثال المنتج/السعر', .5, 'صوره المنتج|الاسعار|سعر|اسم المنتج'),
+  c('أداة مقارنة (الفرق)', .5, 'بينما|اما|في المقابل|الفرق|على عكس|بخلاف')] },
+ { min: 25, model: 'تطبق المحاذاة بوضع كل عنصر على خط أساس مشترك يمنح الشاشة كاملة نظاما بصريا متناسقا وفق شبكة التصميم واتجاه اللغة ففي العربية يكون اتجاه النص الأساسي من اليمين إلى اليسار فتحاذى الحواف اليمنى للنصوص والعناصر المرتبطة باستخدام قواعد محاذاة متسقة.', cs: [
+  c('خط أساس مشترك', 1.5, 'خط اساس|خط مشترك|محور مشترك'),
+  c('شبكة التصميم', 1.5, 'شبكه التصميم|الشبكه|grid'),
+  c('اتجاه اللغة (يمين ليسار)', 1.5, 'اتجاه اللغه|اليمين الى اليسار|من اليمين|rtl|اتجاه النص'),
+  c('محاذاة الحواف اليمنى', 1, 'الحواف اليمنى|حافه يمنى|محاذاه اليمين'),
+  c('نظام بصري متناسق', 1, 'نظام بصري|متناسق|منظم|مظهر منظم|ترتيب'),
+  c('قواعد متسقة', .5, 'قواعد محاذاه|متسقه|ثابته')] },
+ { min: 30, model: 'قابلية الاستخدام Usability هي سهولة وفاعلية إنجاز المستخدم للمهمة أما إمكانية الوصول Accessibility فهي تصميم المحتوى والواجهة بحيث يستطيع أصحاب القدرات والاحتياجات المختلفة بمن فيهم ذوو الإعاقة استخدامها وتجاهل معاييرها مثل التباين الكافي والنص البديل ودعم قارئ الشاشة ولوحة المفاتيح يحرم ضعاف البصر من التفاعل الفعال مع الموقع.', cs: [
+  c('تعريف قابلية الاستخدام', 2, 'سهوله وفاعليه|سهوله استخدام|سهوله انجاز|سهوله الاستخدام|فاعليه انجاز|usability'),
+  c('تعريف إمكانية الوصول', 2, 'ذوي الاعاقه|ذوو الاعاقه|القدرات المختلفه|الاحتياجات المختلفه|تمكين الاشخاص|accessibility'),
+  c('مثال ضعاف البصر', 1, 'ضعاف البصر|ضعيف البصر|المكفوفين|عمى الالوان'),
+  c('تجاهل المعايير يحرم الفئات', 1.5, 'يحرم|حرمان|لا يستطيع|يمنع|عدم القدره|صعوبه التفاعل'),
+  c('معايير مثل التباين/النص البديل/قارئ الشاشة', 1, 'النص البديل|قارئ الشاشه|التباين|لوحه المفاتيح|حجم الخط'),
+  c('هدفان مستقلان يحتاجان اختبارا', .5, 'مستقلين|اختبار|مستقل')] },
+ { min: 35, ordered: 1, model: 'تبدأ عملية التصميم المتمحور حول المستخدم UCD بفهم ما يحتاجه المستخدم والمهمة التي يريد إنجازها والظروف التي سيستخدم فيها الموقع ثم ينظم الفريق المعلومات ويصمم الحل ثم يختبره مع المستخدمين ويكرر التحسين بناء على نتائج الاختبار فهي عملية تكرارية مستمرة.', cs: [
+  c('فهم المستخدم واحتياجاته', 1.5, 'فهم المستخدم|دراسه الاحتياجات|احتياجات المستخدم|فهم الاحتياجات|دراسه المستخدم'),
+  c('المهمة والظروف/السياق', 1, 'المهمه|الظروف|سياق الاستخدام|سياق'),
+  c('تنظيم المعلومات', 1.5, 'تنظيم المعلومات|ينظم الفريق|تنظيم المحتوى|هيكله المعلومات'),
+  c('تصميم الحل', 1.5, 'تصميم الحل|يصمم الحل|تصميم نموذج|تصميم الموقع'),
+  c('الاختبار مع المستخدمين', 1.5, 'اختبار|يختبر|تجربه مع المستخدمين|اختباره'),
+  c('تكرار التحسين', 1.5, 'التحسين|تكرار|تكراري|يكرر|تطوير مستمر'),
+  c('تعريف UCD', .5, 'ucd|التصميم المتمحور|المتمحور حول المستخدم')] },
+ { min: 35, model: 'يحتاج المستخدم ضعيف البصر إلى تباين قوي بين النص والخلفية وخط كبير وواضح ونصوص بديلة ودعم قارئ الشاشة لعرض ساعات العمل والخدمات والاتجاهات وأطبق مبدأ التباين وأتخلى عن الخلفيات المزخرفة والحركات المشتتة لأن هذه المقايضة تجعل المعلومات الأساسية أسهل قراءة وأكثر خدمة للمستخدم.', cs: [
+  c('احتياجات ضعيف البصر', 2, 'ضعيف البصر|ضعاف البصر|تباين|تكبير|حجم الخط|خط كبير|قارئ الشاشه|النص البديل'),
+  c('مبدأ CRAP محدد', 1.5, 'التباين|التكرار|المحاذاه|التقارب|crap'),
+  c('ما سيُتخلى عنه', 2, 'اتخلى|نتخلى|التخلي|التخلى|نستغني|استغني|زخرفه|مزخرفه|حركات|انيميشن|ميزه'),
+  c('تبرير المقايضة', 1, 'لان|تخدم|يسهل|افضل|اسهل|المقايضه'),
+  c('محتوى العيادة', 1, 'ساعات العمل|الخدمات|الاتجاهات|العياده|المرضى')] }
+];
+const clamp = (x, a, b) => Math.max(a, Math.min(b, x));
+// —— 1) التطبيع العربي ——
+const N = s => (s || '').toLowerCase().replace(/[\u064B-\u065F\u0670\u0640]/g, '').replace(/[إأآٱ]/g, 'ا').replace(/ى/g, 'ي').replace(/ة/g, 'ه').replace(/ؤ/g, 'و').replace(/ئ/g, 'ي').replace(/[٠-٩]/g, d => d.charCodeAt(0) - 1632).replace(/[^\u0621-\u064Aa-z0-9\s]/g, ' ').replace(/\s+/g, ' ').trim();
+const stem = w => { if (/^[a-z0-9]+$/.test(w)) return w; let x = w.replace(/^(وال|بال|كال|فال|لل|ال)(?=.{3})/, ''); const L = x.length; return x.replace(/(ات|ون|ين|ان|ها|هم|ه|ي|ا)$/, L > 4 ? '' : '$1'); };
+const toks = t => N(t).split(' ').filter(Boolean).map(stem).map(w => smap().get(w) || w);
+const SYN = ['مستخدم:زائر,عميل,متصفح,مستفيد,مستعمل,ناس,شخص','ابراز:يبرز,اظهار,تمييز,يميز,يوضح,يلفت,لفت,تاكيد,تركيز,يظهر,بروز,تسليط,بارز,واضح','اتساق:توحيد,تناسق,تطابق,تماثل,تجانس,ثبات,موحد,متسق,متناسق,انسجام,ثابت','تجميع:جمع,ضم,ربط,قريب,مجاور,متجاور,تقريب,متقارب','ذوق:تفضيل,تفضيلات,راي,اراء,انطباع,هوي,ذائقه,شخصي,رغبه,شايفه','يربك:تشتت,غموض,صعب,معقد,محير,تعقيد,حيره,تشويش,ارتباك,مربك,يتوه,تايه,يتلخبط,يلخبط','احتياج:حاجه,حاجات,متطلبات,رغبات,احتياجات,طلبات,مطلب,يحتاج,يحتاجه,محتاج','هدف:غرض,غايه,قصد','سياق:ظروف,بيئه,موقف,حاله,وضع','مهمه:وظيفه,تاسك,مهام','لان:عشان,علشان,بسبب,نظرا,حيث,اذ,لكي,كي,لاجل','بيانات:معلومات,معطيات,احصائيات,داتا,دراسه,استبيان,استطلاع,مقابلات,ابحاث,بحث,معرفه','تمثيل:نموذج,تجسيد,تمثل,يمثل,صوره,وصف,ملف','نمط:نوع,فئه,شريحه,مجموعه,صنف,قسم,انواع','مخطط:رسم,هيكل,تخطيط,سكيتش,كروكي,رسمه,اطار','اولي:مبدئي,تمهيدي,تقريبي,مبدئيه','موضع:مكان,مواضع,اماكن,ترتيب,توزيع,موقع,تموضع','اولويه:اهميه,اولويات,تقديم,اهم','زخرفه:تزيين,ديكور,زينه,تجميل,زخارف,شكليات,مؤثرات,زخرفات,مزخرف','مظهر:شكل,منظر,هيئه,مظهري,ستايل,شكلي','اتفاق:توافق,اجماع,موافقه,يتفق,يتفقوا,تفاهم,رضا','تباين:تضاد,تناقض,تمايز,اختلاف,تعارض,فرق,فروق,تفاوت','كبير:ضخم,عريض,اكبر,تكبير,غامق,بولد,سميك,عملاق,كبيره','حجم:مقاس,قياس,مساحه','تكرار:يعيد,اعاده,تكرر,ترديد,يتكرر','محاذاه:محاذي,حاذ,اصطفاف,تسامت,مصفوف,توازي,تراصف,استقامه,تحاذي','يمين:ايمن','اختبار:تجربه,فحص,تقييم,تقويم,تجريب,يجرب,تجارب,يجربه,نجربه,نجرب','تحسين:تطوير,تعديل,تحديث,تجويد,يطور,يعدل,نطور,تطويره','اعاقه:عجز,اعاقات,معاقين,معاق,همم','سهوله:بساطه,يسر,سلاسه,سهل,اسهل,ميسر,بسيط','فاعليه:كفاءه,فعاليه,نجاعه,فعال','تخلي:تنازل,استغناء,اهمال,حذف,استبعاد,اترك,ترك,تضحيه,اضحي,نستغني,استغني,اتخلي,نتخلي,هتنازل,نتنازل','ضعيف:ضعاف','بصر:نظر,رؤيه,بصري'];
+let SM = null;
+function smap() { if (SM) return SM; SM = new Map(); SYN.forEach(g => { const [k, v] = g.split(':'); const ck = stem(N(k)); v.split(',').forEach(w => SM.set(stem(N(w)), ck)); }); return SM; }
+// —— 2) المطابقة الضبابية (Levenshtein) ——
+const lev = (a, b) => { const m = a.length, n = b.length; let p = Array.from({ length: n + 1 }, (_, j) => j); for (let i = 1; i <= m; i++) { const q = [i]; for (let j = 1; j <= n; j++) q[j] = Math.min(p[j] + 1, q[j - 1] + 1, p[j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1)); p = q; } return p[n]; };
+const base = (a, b) => a === b ? 1 : (Math.min(a.length, b.length) < 4 ? 0 : 1 - lev(a, b) / Math.max(a.length, b.length));
+const cp = x => x.length >= 4 && /^[وبلفك]/.test(x) ? x.slice(1) : x;
+const tsim = (a, b) => Math.max(base(a, b), base(cp(a), b), base(a, cp(b)));
+function fuzzyTerm(term, A) {
+  const T = toks(term).filter(w => w.length > 1 && !FW.has(w)); if (!T.length || !A.length) return { s: 0, pos: -1 };
+  let best = 0, pos = -1;
+  for (let i = 0; i < A.length; i++) {
+    const win = A.slice(i, i + T.length * 2 + 3);
+    const s = T.reduce((acc, t) => acc + Math.max(...win.map(w => tsim(t, w))), 0) / T.length;
+    if (s > best) { best = s; pos = i; }
+  }
+  return { s: best, pos };
+}
+// —— 3) التضمينات النصية (Text Embeddings): n-gram مجزأ إلى 1024 بعدا + TF-IDF + تشابه جيب التمام ——
+const D = 1024;
+const hsh = s => { let x = 2166136261; for (let i = 0; i < s.length; i++) { x ^= s.charCodeAt(i); x = Math.imul(x, 16777619); } return x >>> 0; };
+const grams = t => { const o = []; toks(t).forEach(w => { const s = '<' + w + '>'; for (let n = 3; n <= 4; n++) for (let i = 0; i + n <= s.length; i++) o.push(s.slice(i, i + n)); o.push('#' + w); }); return o; };
+let IDF = null;
+function idf() { if (IDF) return IDF; const df = {}; KB.forEach(k => new Set(grams(k.model)).forEach(g => df[g] = (df[g] || 0) + 1)); IDF = { df, n: KB.length }; return IDF; }
+function embed(t) {
+  const { df, n } = idf(), v = new Float64Array(D), tf = {};
+  grams(t).forEach(g => tf[g] = (tf[g] || 0) + 1);
+  for (const g in tf) { const w = (1 + Math.log(tf[g])) * Math.log((n + 1) / ((df[g] || 0) + 0.5)), h = hsh(g); v[h % D] += (hsh('s' + g) & 1 ? 1 : -1) * w; }
+  const nm = Math.sqrt(v.reduce((a, x) => a + x * x, 0)) || 1; return v.map(x => x / nm);
+}
+const cosine = (a, b) => a.reduce((s, x, i) => s + x * b[i], 0);
+const FW = new Set(['في', 'من', 'على', 'الي', 'الى', 'عن', 'مع', 'ثم', 'او', 'ان', 'هو', 'هي', 'ما', 'لا', 'كل', 'التي', 'الذي', 'لان', 'حتي', 'حتى', 'كما', 'بين', 'عند', 'هذا', 'هذه'].map(N));
+// —— تصحيح إجابة واحدة ——
+function gradeOne(i, text) {
+  const kb = KB[i], raw = (text || '').trim(), A = toks(raw), words = A.length;
+  const r = { i, words, found: [], partial: [], missing: [], cov: 0, emb: 0, lq: 0, score: 0, flag: '' };
+  if (raw.length < 10) { r.missing = kb.cs.map(x => x.label); r.flag = 'لم تتم الإجابة'; return r; }
+  let got = 0, tot = 0; const hits = [];
+  kb.cs.forEach(cn => {
+    tot += cn.w; const m = cn.terms.map(t => fuzzyTerm(t, A)).reduce((a, b) => b.s > a.s ? b : a, { s: 0, pos: -1 });
+    if (m.s >= 0.72) { got += cn.w; r.found.push(cn.label); hits.push(m.pos); } else if (m.s >= 0.62) { got += cn.w / 2; r.partial.push(cn.label); } else r.missing.push(cn.label);
+  });
+  r.cov = got / tot;
+  if (kb.ordered && hits.length > 2) { let ok = 0; for (let k = 1; k < hits.length; k++) if (hits[k] >= hits[k - 1]) ok++; r.cov *= 0.85 + 0.15 * ok / (hits.length - 1); if (ok / (hits.length - 1) < .6) r.flag = 'ترتيب الخطوات غير متسلسل'; }
+  r.cos = cosine(embed(raw), embed(kb.model)); r.emb = clamp((r.cos - 0.10) / 0.34, 0, 1);
+  r.lq = clamp(words / (kb.min * 0.6), 0, 1);
+  let s = 0.60 * r.cov + 0.25 * r.emb + 0.15 * r.lq;
+  const fw = A.filter(w => FW.has(w)).length / Math.max(words, 1);
+  if (r.cov < 0.1 && r.emb < 0.4) s = 0; else if (words < 7) s = Math.min(s, 0.2); else if (r.cov < 0.3) s *= 0.5;
+  if (words >= 6 && fw < 0.03) { s *= 0.6; r.flag = r.flag || 'الإجابة أقرب لقائمة كلمات منها لشرح'; }
+  if (Math.abs(r.cov - r.emb) > 0.5 && !r.flag) r.flag = 'تباين بين نتائج الطرق — يُفضّل مراجعة المعلم';
+  r.score = Math.max(0, Math.min(1, Math.ceil(clamp(s / 0.78, 0, 1) * 4 - 0.15) / 4)) + 0; return r;
+}
+function gradeAll(arr) {
+  const items = KB.map((_, i) => gradeOne(i, arr[i]));
+  return { items, total: items.reduce((a, g) => a + g.score, 0), n: KB.length };
+}
+const pct = x => Math.round(x * 100) + '%';
+function renderReport(g) {
+  const css = '<style>.aes-c{border:1px solid var(--border-color);border-radius:12px;padding:12px 14px;margin:10px 0;background:var(--surface-container)}.aes-h{display:flex;justify-content:space-between;gap:8px;font-weight:700}.aes-bar{height:6px;border-radius:4px;background:var(--outline-variant);margin:8px 0;overflow:hidden}.aes-bar i{display:block;height:100%;background:var(--accent-color)}.aes-chip{display:inline-block;font-size:.8rem;padding:2px 9px;margin:2px;border-radius:99px}.aes-ok{background:var(--success-tint-sm);color:var(--success-color)}.aes-mid{background:var(--warning-tint-sm);color:var(--warning-color)}.aes-no{background:var(--danger-tint-sm);color:var(--danger-color)}.aes-m{color:var(--text-muted);font-size:.84rem}</style>';
+  let h = css + '<h4 style="color:var(--accent-glow);">🤖 التصحيح الآلي للأسئلة المقالية — الدرجة ' + g.total.toFixed(2).replace(/\.?0+$/, '') + ' من ' + g.n + '</h4><p class="aes-m">يعتمد على مرجع الدرس 4-2 (ص 74–80): تغطية المفاهيم (Fuzzy Matching) + تشابه المعنى (Text Embeddings) + جودة الإجابة (AES). التصحيح استرشادي ويُراجَع من المعلم. اكتب بأسلوبك — يُقيَّم المعنى لا الألفاظ الحرفية.</p>';
+  g.items.forEach(x => {
+    h += '<div class="aes-c"><div class="aes-h"><span>س' + (x.i + 1) + '</span><span>' + x.score + ' / 1</span></div><div class="aes-bar"><i style="width:' + pct(x.score) + '"></i></div>' +
+      x.found.map(l => '<span class="aes-chip aes-ok">✔ ' + l + '</span>').join('') + x.partial.map(l => '<span class="aes-chip aes-mid">◐ ' + l + '</span>').join('') + (x.missing.length ? '<div class="aes-m">💡 يمكن إضافة:</div>' : '') + x.missing.map(l => '<span class="aes-chip aes-mid">' + l + '</span>').join('') +
+      '<div class="aes-m">تغطية المفاهيم ' + pct(x.cov) + ' · تشابه المعنى ' + pct(x.emb) + ' · الاكتمال ' + pct(x.lq) + ' · ' + x.words + ' كلمة' + (x.flag ? ' · ⚠️ ' + x.flag : '') + '</div><details class="aes-m"><summary>📖 الإجابة النموذجية من الكتاب</summary>' + KB[x.i].model + '</details></div>';
+  });
+  return h;
+}
+function textLines(g) { return g.items.map(x => 'س' + (x.i + 1) + ': ' + x.score + '/1' + (x.missing.length ? ' — ينقصه: ' + x.missing.slice(0, 3).join('، ') : ' — ممتاز')).join('\n'); }
+root.AES = { gradeAll, gradeOne, renderReport, textLines, KB, _: { N, toks, fuzzyTerm, embed, cosine } };
+})(typeof window !== 'undefined' ? window : globalThis);
+
+</script>
+</body>
+</html>
