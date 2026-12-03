@@ -276,6 +276,9 @@
             flex-shrink: 0;
             box-shadow: 0 6px 20px var(--accent-shadow);
         }
+.emblem-badge svg { width: 60%; height: 60%; }
+        .emblem-badge .logo-img { width: 100%; height: 100%; object-fit: contain; display: block; }
+        .emblem-badge.has-img { background: transparent; border: none; box-shadow: none; }
         .brand-text h1 {
             margin: 0 0 var(--space-xs) 0;
             font-size: var(--display-size);
@@ -956,7 +959,7 @@
 
         @media (max-width: 640px) {
             header { padding: var(--space-lg) var(--space-md); }
-            .emblem-badge { width: 60px; height: 60px; }
+            .emblem-badge { width: 100px; height: 100px; }
             .card { padding: var(--space-md); }
             .timer-box { top: var(--space-sm); left: var(--space-sm); font-size: 0.8rem; }
             .tab-nav-btn { min-width: 44%; font-size: 0.88rem; }
@@ -983,7 +986,8 @@
     <div class="header-content">
         <div class="logo-section">
             <div class="emblem-badge" aria-hidden="true">
-                <svg xmlns="http://www.w3.org/2000/svg" width="76" height="76" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <img class="logo-img" src="Logo1.PNG" alt="لوجو 1" onerror="this.style.display='none';this.nextElementSibling.style.display='block';this.parentNode.classList.remove('has-img')" onload="this.parentNode.classList.add('has-img')">
+                <svg style="display:none" xmlns="http://www.w3.org/2000/svg" width="76" height="76" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                     <path d="M12 2a7 7 0 0 0-7 7c0 2.38 1.19 4.47 3 5.74V17a2 2 0 0 0 2 2h4a2 2 0 0 0 2-2v-2.26c1.81-1.27 3-3.36 3-5.74a7 7 0 0 0-7-7z"/>
                     <path d="M9 21h6"/>
                     <path d="M10 9h4"/>
@@ -994,7 +998,8 @@
                 <p>واجب الدرس الثاني: تصميم المعلومات وتجربة المستخدم للمواقع الإلكترونية (الوحدة الرابعة)</p>
             </div>
             <div class="emblem-badge" aria-hidden="true">
-                <svg xmlns="http://www.w3.org/2000/svg" width="76" height="76" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <img class="logo-img" src="Logo2.PNG" alt="لوجو 2" onerror="this.style.display='none';this.nextElementSibling.style.display='block';this.parentNode.classList.remove('has-img')" onload="this.parentNode.classList.add('has-img')">
+                <svg style="display:none" xmlns="http://www.w3.org/2000/svg" width="76" height="76" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                     <rect x="3" y="4" width="18" height="14" rx="2"/>
                     <path d="M7 8h10"/>
                     <path d="M7 12h4"/>
