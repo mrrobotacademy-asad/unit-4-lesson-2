@@ -2106,7 +2106,7 @@ window.KODGY_ENDPOINT = 'https://script.google.com/macros/s/AKfycbztbuAV4jlcbRHF
   window.sendResultToSheet = async function (force) {
     const d = window._resultData; if (!d) return;
     const name = (typeof studentName !== 'undefined' && studentName) || 'طالب منصة كودجي';
-    const p = { n: name, m: (d.mcqCorrect || 0) + '/' + (d.mcqTotal || 0), e: fmt(d.essayScore) + '/' + (d.essayTotal || 0), f: (d.overall || 0) + '%',
+    const p = { n: name, u: 'الوحدة الرابعة: تصميم الويب والوسائط', l: 'الدرس الثاني: تصميم المعلومات وتجربة المستخدم للمواقع الإلكترونية', m: (d.mcqCorrect || 0) + '/' + (d.mcqTotal || 0), e: fmt(d.essayScore) + '/' + (d.essayTotal || 0), f: (d.overall || 0) + '%',
       mcq: typeof mcqAnswers !== 'undefined' ? mcqAnswers : [], essay: typeof essayElectronicAnswers !== 'undefined' ? essayElectronicAnswers : [],
       es: window._essayGrade ? window._essayGrade.items.map(i => i.score) : [] };
     const key = JSON.stringify([p.n, p.m, p.e, p.f, p.mcq, p.essay]);
