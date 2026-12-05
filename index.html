@@ -986,7 +986,7 @@
     <div class="header-content">
         <div class="logo-section">
             <div class="emblem-badge" aria-hidden="true">
-                <img class="logo-img" src="logo1.png" alt="لوجو 1" onerror="this.style.display='none';this.nextElementSibling.style.display='block';this.parentNode.classList.remove('has-img')" onload="this.parentNode.classList.add('has-img')">
+                <img class="logo-img" src="Logo1.PNG" alt="لوجو 1" onerror="this.style.display='none';this.nextElementSibling.style.display='block';this.parentNode.classList.remove('has-img')" onload="this.parentNode.classList.add('has-img')">
                 <svg style="display:none" xmlns="http://www.w3.org/2000/svg" width="76" height="76" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                     <path d="M12 2a7 7 0 0 0-7 7c0 2.38 1.19 4.47 3 5.74V17a2 2 0 0 0 2 2h4a2 2 0 0 0 2-2v-2.26c1.81-1.27 3-3.36 3-5.74a7 7 0 0 0-7-7z"/>
                     <path d="M9 21h6"/>
@@ -998,7 +998,7 @@
                 <p>واجب الدرس الثاني: تصميم المعلومات وتجربة المستخدم للمواقع الإلكترونية (الوحدة الرابعة)</p>
             </div>
             <div class="emblem-badge" aria-hidden="true">
-                <img class="logo-img" src="logo2.png" alt="لوجو 2" onerror="this.style.display='none';this.nextElementSibling.style.display='block';this.parentNode.classList.remove('has-img')" onload="this.parentNode.classList.add('has-img')">
+                <img class="logo-img" src="Logo2.PNG" alt="لوجو 2" onerror="this.style.display='none';this.nextElementSibling.style.display='block';this.parentNode.classList.remove('has-img')" onload="this.parentNode.classList.add('has-img')">
                 <svg style="display:none" xmlns="http://www.w3.org/2000/svg" width="76" height="76" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                     <rect x="3" y="4" width="18" height="14" rx="2"/>
                     <path d="M7 8h10"/>
@@ -1156,12 +1156,8 @@
             </div>
 
             <div style="margin-top:var(--space-lg);">
-                <button type="button" class="btn btn-copy" onclick="copyReportToClipboard()">
-                    📋 انسخ التقرير وارسله عبر الواتساب لمهندس أندرو 01555772562
-                </button>
-                <div class="whatsapp-hint">
-                    💡 بعد الضغط على الزر، افتح تطبيق واتساب وألصق التقرير (<bdi dir="ltr">Paste</bdi>) وأرسله للمهندس أندرو مجدي.
-                </div>
+                <div id="send-status" style="padding:12px 14px;border-radius:12px;border:1px solid var(--border-color);background:var(--surface-container);font-weight:700;">⏳ جارٍ إرسال نتيجتك للمهندس أندرو...</div>
+                <button type="button" class="btn" id="send-retry" style="display:none;margin-top:10px;" onclick="sendResultToSheet(true)">🔁 إعادة محاولة الإرسال</button>
             </div>
 
             <div id="report-details-container" class="report-details"></div>
@@ -1964,8 +1960,10 @@
             essayTotal: essayQuestions.length,
             essayPercent: essayPercent,
             overall: overall,
+            ts: Date.now(),
             essayText: essayText
         };
+        if (window.sendResultToSheet) sendResultToSheet(false);
     }
 
     function copyReportToClipboard() {
@@ -2093,6 +2091,44 @@
             window.notebookAppApi.notifyAppReady();
         }
     });
+</script>
+<script id="send-result">
+/* ضع رابط تطبيق الويب (Apps Script) بين العلامتين بعد النشر */
+window.KODGY_ENDPOINT = 'https://script.google.com/macros/s/AKfycbztbuAV4jlcbRHFRjAEO6CR02ZLAavzZSGrxuP-9-FcpyBB7Kviz951GNWAErbGD4F2WA/exec';
+(function () {
+  let sentKey = '';
+  const fmt = n => Number(n || 0).toFixed(2).replace(/\.?0+$/, '');
+  function status(ok, msg) {
+    const s = document.getElementById('send-status'), b = document.getElementById('send-retry');
+    if (s) { s.textContent = msg; s.style.color = ok === true ? 'var(--success-color)' : ok === false ? 'var(--danger-color)' : ''; }
+    if (b) b.style.display = ok === false ? 'inline-block' : 'none';
+  }
+  window.sendResultToSheet = async function (force) {
+    const d = window._resultData; if (!d) return;
+    const name = (typeof studentName !== 'undefined' && studentName) || 'طالب منصة كودجي';
+    const p = { n: name, m: (d.mcqCorrect || 0) + '/' + (d.mcqTotal || 0), e: fmt(d.essayScore) + '/' + (d.essayTotal || 0), f: (d.overall || 0) + '%',
+      mcq: typeof mcqAnswers !== 'undefined' ? mcqAnswers : [], essay: typeof essayElectronicAnswers !== 'undefined' ? essayElectronicAnswers : [],
+      es: window._essayGrade ? window._essayGrade.items.map(i => i.score) : [] };
+    const key = JSON.stringify([p.n, p.m, p.e, p.f, p.mcq, p.essay]);
+    if (!force && key === sentKey) return;
+    if (!window.KODGY_ENDPOINT) { status(false, '⚠️ لم يُضبط رابط الإرسال بعد — أبلغ المهندس أندرو.'); return; }
+    status(null, '⏳ جارٍ إرسال نتيجتك للمهندس أندرو...');
+    try {
+      const body = JSON.stringify(p);
+      const r = await fetch(window.KODGY_ENDPOINT, { method: 'POST', body: body });
+      const t = await r.text(); let j;
+      try { j = JSON.parse(t); } catch (_) { throw new Error('رد غير متوقع من الخدمة (HTTP ' + r.status + ') — تأكد أن النشر "أي شخص" وأن الصلاحيات مُنحت'); }
+      if (!j.ok) throw new Error(j.error || 'فشل الإرسال');
+      sentKey = key; status(true, '✅ تم إرسال نتيجتك للمهندس أندرو تلقائياً — لا حاجة لإرسال شيء آخر.');
+    } catch (e) {
+      console.error('send error', e);
+      if (e instanceof TypeError) {
+        try { await fetch(window.KODGY_ENDPOINT, { method: 'POST', mode: 'no-cors', body: JSON.stringify(p) }); sentKey = key; status(true, '✅ أُرسلت النتيجة (الخادم لم يؤكد الاستلام) — سيتحقق المهندس أندرو من وصولها.'); return; } catch (_) {}
+      }
+      status(false, '❌ تعذر إرسال النتيجة: ' + (e && e.message ? e.message : e) + ' — أعد المحاولة.');
+    }
+  };
+})();
 </script>
 <script id="aes-engine">
 /* ===== محرك التصحيح الآلي (AES) — المرجع: الدرس 4-2 من الكتاب المدرسي، ص 74–80 ===== */
@@ -2240,7 +2276,7 @@ function renderReport(g) {
   g.items.forEach(x => {
     h += '<div class="aes-c"><div class="aes-h"><span>س' + (x.i + 1) + '</span><span>' + x.score + ' / 1</span></div><div class="aes-bar"><i style="width:' + pct(x.score) + '"></i></div>' +
       x.found.map(l => '<span class="aes-chip aes-ok">✔ ' + l + '</span>').join('') + x.partial.map(l => '<span class="aes-chip aes-mid">◐ ' + l + '</span>').join('') + (x.missing.length ? '<div class="aes-m">💡 يمكن إضافة:</div>' : '') + x.missing.map(l => '<span class="aes-chip aes-mid">' + l + '</span>').join('') +
-      '<div class="aes-m">تغطية المفاهيم ' + pct(x.cov) + ' · تشابه المعنى ' + pct(x.emb) + ' · الاكتمال ' + pct(x.lq) + ' · ' + x.words + ' كلمة' + (x.flag ? ' · ⚠️ ' + x.flag : '') + '</div><details class="aes-m"><summary>📖 الإجابة النموذجية من الكتاب</summary>' + KB[x.i].model + '</details></div>';
+      '<div class="aes-m">تغطية المفاهيم ' + pct(x.cov) + ' · تشابه المعنى ' + pct(x.emb) + ' · الاكتمال ' + pct(x.lq) + ' · ' + x.words + ' كلمة' + (x.flag ? ' · ⚠️ ' + x.flag : '') + '</div><details class="aes-m" open><summary>📖 الإجابة النموذجية من الكتاب</summary>' + KB[x.i].model + '</details></div>';
   });
   return h;
 }
